@@ -3,11 +3,25 @@ const CONFIG = {
   // Вставь URL своего Cloudflare Worker для оплаты через ЮKassa
   workerUrl: 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev',
 
-  // Вставь свои реферальные ссылки из Пампаду после добавления площадки
+  // Реферальные ссылки Пампаду (площадка: калькулятор рассрочка и вклад, siteId=31998)
   links: {
-    savings: 'https://exkluzive88.github.io/rassrochka-strateg/#savings',
-    credit: 'https://exkluzive88.github.io/rassrochka-strateg/#credit',
-    cashback: 'https://exkluzive88.github.io/rassrochka-strateg/#cashback'
+    // Вклады и накопительные счета
+    savings: 'https://trk.ppdu.ru/click?uid=375059&oid=2685&erid=2SDnjck9Tog&siteId=31998',       // Яндекс Сейвы
+    ozonSavings: 'https://trk.ppdu.ru/click/QAfZ5oBt?erid=2SDnjf2bXCw&siteId=31998',              // Ozon Банк — Вклады
+    finuslugiSavings: 'https://trk.ppdu.ru/click/1OJn5ao8?erid=LjN8K926V&siteId=31998',           // Финуслуги — Вклад
+    mkbSavings: 'https://trk.ppdu.ru/click/pji06UQu?erid=*&siteId=31998',                         // МКБ — Вклад «Преимущество+»
+    gpbSavings: 'https://trk.ppdu.ru/click/L1x122vr?erid=2SDnjcaGMJR&siteId=31998',               // Газпромбанк — Новые деньги
+
+    // Кредитки без % и сплит
+    credit: 'https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998',                   // Яндекс Пэй — Супер Сплит
+    uralsibCredit: 'https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998',            // Уралсиб — 120 дней без %
+    otpCredit: 'https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998',                // ОТП Банк — 120 дней без %
+    renaissanceCredit: 'https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998',        // Ренессанс — 115 дней без %
+    urbanCredit: 'https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998',              // Кредит Европа — URBAN CARD
+
+    // Дебетовая карта и кредит на ремонт
+    cashback: 'https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998',                 // Альфа-Банк — Дебетовая / Семейный счёт
+    renovation: 'https://trk.ppdu.ru/click/dqtIRoPb?erid=2SDnjdycyHE&siteId=31998'                // Альфа-Банк — Кредит на ремонт
   },
 
   storageKey: 'applab_rassrochka_full_unlocked_v1'
@@ -22,6 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const modeHint = document.getElementById('modeHint');
   const splitFields = document.getElementById('splitFields');
   const creditFields = document.getElementById('creditFields');
+  const paydayFields = document.getElementById('paydayFields');
+  const depositCard = document.getElementById('depositCard');
+  const checklistCard = document.getElementById('checklistCard');
+  const discountGroup = document.getElementById('discountGroup');
+  const feeGroup = document.getElementById('feeGroup');
 
   const priceInput = document.getElementById('priceInput');
   const priceRange = document.getElementById('priceRange');
@@ -34,6 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const markupInput = document.getElementById('markupInput');
   const minPaymentInput = document.getElementById('minPaymentInput');
   const balloonDisplay = document.getElementById('balloonDisplay');
+  const salaryBudgetInput = document.getElementById('salaryBudgetInput');
+  const useCreditBridgeCheck = document.getElementById('useCreditBridgeCheck');
+  const bridgeGraceGroup = document.getElementById('bridgeGraceGroup');
+  const bridgeGraceInput = document.getElementById('bridgeGraceInput');
   const serviceFeeInput = document.getElementById('serviceFeeInput');
   const depositRateInput = document.getElementById('depositRateInput');
   const promoRateInput = document.getElementById('promoRateInput');
@@ -44,8 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const netBenefitValue = document.getElementById('netBenefitValue');
   const heroSubtext = document.getElementById('heroSubtext');
   const comparisonWrap = document.getElementById('comparisonWrap');
-  const depositIncomeText = document.getElementById('depositIncomeText');
-  const costLossText = document.getElementById('costLossText');
+  const barLeftLabel = document.getElementById('barLeftLabel');
+  const barRightLabel = document.getElementById('barRightLabel');
   const greenBar = document.getElementById('greenBar');
   const amberBar = document.getElementById('amberBar');
   const stat1Title = document.getElementById('stat1Title');
@@ -54,6 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const stat2Title = document.getElementById('stat2Title');
   const stat2Value = document.getElementById('stat2Value');
   const stat2Note = document.getElementById('stat2Note');
+  const formulaDescText = document.getElementById('formulaDescText');
+  const scheduleHeadRow = document.getElementById('scheduleHeadRow');
   const scheduleBody = document.getElementById('scheduleBody');
   const proLockBox = document.getElementById('proLockBox');
   const buyFullBtn = document.getElementById('buyFullBtn');
@@ -65,11 +90,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctaBtnPrimary = document.getElementById('ctaBtnPrimary');
   const ctaBtnSecondary = document.getElementById('ctaBtnSecondary');
 
+  const safetyChecks = document.querySelectorAll('.safety-check');
+  const checklistCounter = document.getElementById('checklistCounter');
+
   const modeDescriptions = {
     split: 'Покупаешь частями без процентов, а деньги лежат на вкладе или накопительном счёте и приносят доход, пока списываются платежи.',
-    credit: 'Покупаешь за счёт кредитной карты в льготный период, платишь каждый месяц обязательный минимум (обычно от 2%), а остаток денег работает на вкладе.',
-    cash: 'Платишь всю сумму в день покупки — часто магазин делает скидку за наличные или оплату сразу, но деньги уходят со счёта в первый же день.',
-    skip: 'Показывает, сколько денег накопится на вкладе или счёте через выбранный срок, если отложить покупку и не тратить эту сумму.'
+    credit: 'Покупаешь за счёт кредитной карты в льготный период, платишь каждый месяц обязательный минимум, а остаток денег работает на вкладе.',
+    payday: 'На вклад класть нечего: есть деньги только на первый взнос. Смотрим, потянет ли зарплата платежи и как безопасно растянуть срок через кредитку без %.',
+    cash: 'Платишь всю сумму в день покупки — часто магазин делает скидку за оплату сразу, но деньги уходят в первый же день.',
+    skip: 'Показывает, сколько денег накопится на вкладе через выбранный срок, если отложить покупку и не тратить эту сумму.'
   };
 
   const clamp = (val, min, max, fallback = 0) => {
@@ -78,6 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const formatRub = (num) => `${Math.round(num).toLocaleString('ru-RU')} ₽`;
+
+  // Чек-лист безопасности
+  safetyChecks.forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const checkedCount = Array.from(safetyChecks).filter((c) => c.checked).length;
+      checklistCounter.textContent = `${checkedCount} / ${safetyChecks.length}`;
+    });
+  });
 
   function showPaymentStatus(text) {
     paymentStatusMsg.textContent = text;
@@ -149,22 +186,36 @@ document.addEventListener('DOMContentLoaded', () => {
       currentMode = btn.dataset.mode;
       modeHint.textContent = modeDescriptions[currentMode];
 
-      splitFields.classList.toggle('hidden', currentMode !== 'split' && currentMode !== 'cash');
-      creditFields.classList.toggle('hidden', currentMode !== 'credit');
+      const isPayday = currentMode === 'payday';
+      const isCredit = currentMode === 'credit';
+      const isSkip = currentMode === 'skip';
 
-      if (currentMode === 'credit') {
-        monthsLabel.textContent = 'Сколько месяцев не берут проценты по кредитке';
-        monthsHint.textContent = 'Длина беспроцентного периода по карте — например, 4 месяца (около 120 дней) или полгода.';
-      } else if (currentMode === 'skip') {
+      splitFields.classList.toggle('hidden', isCredit || isSkip);
+      creditFields.classList.toggle('hidden', !isCredit);
+      paydayFields.classList.toggle('hidden', !isPayday);
+      depositCard.classList.toggle('hidden', isPayday);
+      checklistCard.classList.toggle('hidden', !isPayday && !isCredit);
+      discountGroup.classList.toggle('hidden', isPayday || isSkip);
+      feeGroup.classList.toggle('hidden', isSkip);
+
+      if (isCredit) {
+        monthsLabel.textContent = 'Сколько месяцев не берут % по кредитке';
+        monthsHint.textContent = 'Длина беспроцентного периода — например, 4 мес. (120 дней) или 6 мес.';
+      } else if (isSkip) {
         monthsLabel.textContent = 'Срок вклада, мес.';
         monthsHint.textContent = 'На сколько месяцев ты готов отложить покупку и оставить всю сумму под процент.';
       } else {
-        monthsLabel.textContent = 'Срок рассрочки или оплаты частями, мес.';
-        monthsHint.textContent = 'На сколько месяцев делится покупка — например, 2, 4, 6 или 12 месяцев.';
+        monthsLabel.textContent = 'Срок рассрочки / сплита, мес.';
+        monthsHint.textContent = 'На сколько месяцев делится покупка — например, 2, 4, 6 или 12.';
       }
 
       calculate();
     });
+  });
+
+  useCreditBridgeCheck.addEventListener('change', () => {
+    bridgeGraceGroup.classList.toggle('hidden', !useCreditBridgeCheck.checked);
+    calculate();
   });
 
   priceInput.addEventListener('input', () => {
@@ -184,6 +235,8 @@ document.addEventListener('DOMContentLoaded', () => {
     downPaymentInput,
     markupInput,
     minPaymentInput,
+    salaryBudgetInput,
+    bridgeGraceInput,
     serviceFeeInput,
     depositRateInput,
     promoRateInput,
@@ -198,46 +251,82 @@ document.addEventListener('DOMContentLoaded', () => {
     return activeAnnual / 100 / 12;
   }
 
-  function updateCpaBlock(winner) {
-    if (winner === 'cash') {
-      ctaTitle.textContent = 'Карты с повышенным кэшбэком за оплату сразу';
-      ctaDesc.textContent = 'При оплате сразу выгода выше — усиль её дебетовой картой с кэшбэком или скидкой по СБП.';
-      ctaBtnPrimary.textContent = 'Карты с кэшбэком';
-      ctaBtnPrimary.href = CONFIG.links.cashback;
-      ctaBtnSecondary.textContent = 'Накопительные счета';
-      ctaBtnSecondary.href = CONFIG.links.savings;
-    } else if (winner === 'credit') {
-      ctaTitle.textContent = 'Кредитка с долгим льготным периодом + Счёт';
-      ctaDesc.textContent = 'Оформи карту без переплат и положи свои деньги на накопительный счёт под высокий процент.';
-      ctaBtnPrimary.textContent = 'Подобрать кредитку без %';
-      ctaBtnPrimary.href = CONFIG.links.credit;
-      ctaBtnSecondary.textContent = 'Подобрать вклад / счёт';
-      ctaBtnSecondary.href = CONFIG.links.savings;
-    } else {
-      ctaTitle.textContent = 'Накопительный счёт с процентами на остаток';
-      ctaDesc.textContent = 'Чтобы схема с вкладом сработала без потерь, выбирай счёт с удобным снятием на ежемесячные платежи.';
-      ctaBtnPrimary.textContent = 'Подобрать вклад / счёт';
-      ctaBtnPrimary.href = CONFIG.links.savings;
-      ctaBtnSecondary.textContent = 'Кредитки без %';
+  function updateCpaBlock(scenario) {
+    if (scenario === 'renovation') {
+      ctaTitle.textContent = 'Кредит на ремонт и крупные покупки с комфортным платежом';
+      ctaDesc.textContent = 'Если короткая рассрочка сильно давит на бюджет, длинный срок снизит ежемесячный платёж без кассового разрыва.';
+      ctaBtnPrimary.textContent = 'Рассчитать на ремонт';
+      ctaBtnPrimary.href = CONFIG.links.renovation;
+      ctaBtnSecondary.textContent = 'Яндекс Супер Сплит';
       ctaBtnSecondary.href = CONFIG.links.credit;
+    } else if (scenario === 'credit') {
+      ctaTitle.textContent = 'Кредитки 120 дней без % для схемы со вкладом';
+      ctaDesc.textContent = 'Выбирай карту банка, в котором у тебя ещё нет кредитки — так выше шанс одобрения и бесплатного обслуживания.';
+      ctaBtnPrimary.textContent = 'Уралсиб — 120 дней без %';
+      ctaBtnPrimary.href = CONFIG.links.uralsibCredit;
+      ctaBtnSecondary.textContent = 'ОТП Банк — 120 дней без %';
+      ctaBtnSecondary.href = CONFIG.links.otpCredit;
+    } else if (scenario === 'payday') {
+      ctaTitle.textContent = 'Супер Сплит или кредитка для растяжки до зарплаты';
+      ctaDesc.textContent = 'Снизь ежемесячную нагрузку на бюджет без процентов — главное вовремя закрыть долг в льготный срок.';
+      ctaBtnPrimary.textContent = 'Яндекс Супер Сплит';
+      ctaBtnPrimary.href = CONFIG.links.credit;
+      ctaBtnSecondary.textContent = 'Ренессанс — 115 дней без %';
+      ctaBtnSecondary.href = CONFIG.links.renaissanceCredit;
+    } else if (scenario === 'cash') {
+      ctaTitle.textContent = 'Дебетовая карта с кэшбэком за оплату сразу';
+      ctaDesc.textContent = 'При оплате сразу выгода выше — усиль её картой с кэшбэком на покупки, а остаток держи под процент.';
+      ctaBtnPrimary.textContent = 'Карта с кэшбэком';
+      ctaBtnPrimary.href = CONFIG.links.cashback;
+      ctaBtnSecondary.textContent = 'Яндекс Сейвы';
+      ctaBtnSecondary.href = CONFIG.links.savings;
+    } else if (scenario === 'skip') {
+      ctaTitle.textContent = 'Вклады под максимальный процент онлайн';
+      ctaDesc.textContent = 'Если отложить покупку, выбери вклад с самой высокой ставкой на Финуслугах или в МКБ.';
+      ctaBtnPrimary.textContent = 'Финуслуги — Вклад';
+      ctaBtnPrimary.href = CONFIG.links.finuslugiSavings;
+      ctaBtnSecondary.textContent = 'МКБ — Вклад';
+      ctaBtnSecondary.href = CONFIG.links.mkbSavings;
+    } else {
+      ctaTitle.textContent = 'Накопительный счёт или вклад с высоким %';
+      ctaDesc.textContent = 'Выбирай банк, в котором у тебя ещё нет счёта — так часто дают повышенную приветственную ставку.';
+      ctaBtnPrimary.textContent = 'Яндекс Сейвы';
+      ctaBtnPrimary.href = CONFIG.links.savings;
+      ctaBtnSecondary.textContent = 'Ozon Банк — Вклад';
+      ctaBtnSecondary.href = CONFIG.links.ozonSavings;
     }
   }
 
-  function renderSchedule(rows) {
+  function renderSchedule(rows, isPaydayMode = false) {
     const freeLimit = 3;
     const visibleRows = isFullUnlocked ? rows : rows.slice(0, freeLimit);
     const fragment = document.createDocumentFragment();
 
-    visibleRows.forEach((r) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${r.month} мес.</td>
-        <td>${formatRub(r.balance)}</td>
-        <td class="interest-cell">+${formatRub(r.interest)}</td>
-        <td>${formatRub(r.payment)}</td>
-      `;
-      fragment.appendChild(tr);
-    });
+    if (isPaydayMode) {
+      scheduleHeadRow.innerHTML = '<th>Мес.</th><th>Платёж по сплиту</th><th>С зарплаты</th><th>Остаток долга</th>';
+      visibleRows.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.month} мес.</td>
+          <td>${formatRub(r.splitPay)}</td>
+          <td class="interest-cell">${formatRub(r.salaryPay)}</td>
+          <td>${formatRub(r.debtLeft)}</td>
+        `;
+        fragment.appendChild(tr);
+      });
+    } else {
+      scheduleHeadRow.innerHTML = '<th>Мес.</th><th>Остаток на счёте</th><th>Доход %</th><th>Платёж</th>';
+      visibleRows.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.month} мес.</td>
+          <td>${formatRub(r.balance)}</td>
+          <td class="interest-cell">+${formatRub(r.interest)}</td>
+          <td>${formatRub(r.payment)}</td>
+        `;
+        fragment.appendChild(tr);
+      });
+    }
 
     scheduleBody.replaceChildren(fragment);
     proLockBox.classList.toggle('hidden', isFullUnlocked || rows.length <= freeLimit);
@@ -250,13 +339,85 @@ document.addEventListener('DOMContentLoaded', () => {
     const downPaymentPct = clamp(downPaymentInput.value, 0, 95, 0);
     const markupPct = clamp(markupInput.value, 0, 100, 0);
     const minPaymentPct = clamp(minPaymentInput.value, 0, 50, 0);
+    const salaryBudget = clamp(salaryBudgetInput.value, 0, 5000000, 0);
+    const useBridge = useCreditBridgeCheck.checked;
+    const bridgeGrace = Math.round(clamp(bridgeGraceInput.value, 1, 12, 4));
     const serviceFee = clamp(serviceFeeInput.value, 0, 500000, 0);
     const baseRate = clamp(depositRateInput.value, 0, 60, 0);
     const promoRate = clamp(promoRateInput.value, 0, 60, 0);
     const capitalize = capitalizationCheck.checked;
 
     priceFormatted.textContent = formatRub(price);
+    netBenefitValue.classList.remove('amber', 'danger');
+    winnerBadge.classList.remove('amber', 'danger');
+    amberBar.classList.remove('danger');
 
+    // ========== РЕЖИМ «ДО ЗАРПЛАТЫ (СПЛИТ + КРЕДИТКА)» ==========
+    if (currentMode === 'payday') {
+      comparisonWrap.classList.remove('hidden');
+      const totalCost = price * (1 + markupPct / 100) + serviceFee;
+      const downPaymentRub = totalCost * (downPaymentPct / 100);
+      const remainingAfterDown = Math.max(0, totalCost - downPaymentRub);
+      const splitMonthly = remainingAfterDown / months;
+
+      const effectiveMonths = useBridge ? months + Math.max(1, bridgeGrace - 1) : months;
+      const stretchedMonthly = remainingAfterDown / effectiveMonths;
+
+      const activeMonthlyNeed = useBridge ? stretchedMonthly : splitMonthly;
+      const loadPct = salaryBudget > 0 ? Math.min(100, (activeMonthlyNeed / salaryBudget) * 100) : 100;
+      const deficit = activeMonthlyNeed - salaryBudget;
+
+      verdictLabel.textContent = useBridge
+        ? `Нагрузка с кредиткой (растяжка до ${effectiveMonths} мес.)`
+        : `Ежемесячный платёж по сплиту (${months} мес.)`;
+
+      netBenefitValue.textContent = `${formatRub(activeMonthlyNeed)} / мес`;
+
+      if (deficit <= 0) {
+        winnerBadge.textContent = 'Бюджет выдерживает';
+        heroSubtext.textContent = useBridge
+          ? `Связка «Сплит + Кредитка» снижает платёж с ${formatRub(splitMonthly)} до ${formatRub(stretchedMonthly)} в месяц — комфортно с зарплаты.`
+          : `Платёж укладывается в твою свободную сумму с зарплаты (${formatRub(salaryBudget)}). Кредитка не обязательна.`;
+      } else {
+        winnerBadge.textContent = 'Риск кассового разрыва';
+        winnerBadge.classList.add('danger');
+        netBenefitValue.classList.add('danger');
+        amberBar.classList.add('danger');
+        heroSubtext.textContent = `Не хватает ${formatRub(deficit)} в месяц с зарплаты. Увеличь срок, первый взнос или подключи кредитку с более длинным льготным периодом.`;
+      }
+
+      barLeftLabel.innerHTML = `Свободно с зарплаты: <strong>${formatRub(salaryBudget)}</strong>`;
+      barRightLabel.innerHTML = `Нужно в месяц: <strong>${formatRub(activeMonthlyNeed)}</strong>`;
+
+      const safePct = salaryBudget > 0 ? Math.max(10, Math.min(90, 100 - loadPct)) : 10;
+      greenBar.style.width = `${deficit > 0 ? 15 : safePct}%`;
+      amberBar.style.width = `${deficit > 0 ? 85 : 100 - safePct}%`;
+
+      stat1Title.textContent = 'Нужно сегодня (1-й взнос)';
+      stat1Value.textContent = formatRub(downPaymentRub);
+      stat1Note.textContent = `Останется закрыть: ${formatRub(remainingAfterDown)}`;
+
+      stat2Title.textContent = useBridge ? 'Без кредитки было бы' : 'С кредиткой было бы';
+      stat2Value.textContent = formatRub(useBridge ? splitMonthly : remainingAfterDown / (months + Math.max(1, bridgeGrace - 1)));
+      stat2Note.textContent = useBridge ? `Экономия нагрузки: ${formatRub(Math.max(0, splitMonthly - stretchedMonthly))}/мес` : 'Включи галочку слева для расчёта';
+
+      formulaDescText.innerHTML = `<strong>Логика «До зарплаты»:</strong> сегодня платишь первый взнос <code>${formatRub(downPaymentRub)}</code>. Остаток <code>${formatRub(remainingAfterDown)}</code> распределяется на <code>${effectiveMonths} мес.</code> — платежи по сплиту закрываются с зарплаты или временно с кредитки без %.`;
+
+      const rows = [];
+      let debtLeft = remainingAfterDown;
+      for (let m = 1; m <= effectiveMonths; m++) {
+        const splitPay = m <= months ? splitMonthly : 0;
+        const salaryPay = Math.min(debtLeft, activeMonthlyNeed);
+        debtLeft = Math.max(0, debtLeft - salaryPay);
+        rows.push({ month: m, splitPay, salaryPay, debtLeft });
+      }
+
+      updateCpaBlock(deficit > 0 || price >= 300000 ? 'renovation' : 'payday');
+      renderSchedule(rows, true);
+      return;
+    }
+
+    // ========== ОСТАЛЬНЫЕ РЕЖИМЫ ==========
     const cashDiscountRub = price * (cashDiscountPct / 100);
     const netCashOutflow = price - cashDiscountRub;
 
@@ -273,13 +434,11 @@ document.addEventListener('DOMContentLoaded', () => {
         rows.push({ month: m, balance: startBal, interest, payment: 0 });
       }
 
-      const finalCapital = price + totalInterest;
       comparisonWrap.classList.add('hidden');
       verdictLabel.textContent = 'Капитал, если не покупать';
       winnerBadge.textContent = `За ${months} мес.`;
-      winnerBadge.classList.remove('amber');
-      netBenefitValue.textContent = formatRub(finalCapital);
-      heroSubtext.textContent = 'Сколько будет на счёте через выбранное число месяцев, если всю сумму положить под процент и не тратить.';
+      netBenefitValue.textContent = formatRub(price + totalInterest);
+      heroSubtext.textContent = 'Сколько будет на счёте через выбранное число месяцев, если положить всю сумму под процент.';
 
       stat1Title.textContent = 'Чистый доход процентами';
       stat1Value.textContent = `+${formatRub(totalInterest)}`;
@@ -287,10 +446,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       stat2Title.textContent = 'Стартовая сумма';
       stat2Value.textContent = formatRub(price);
-      stat2Note.textContent = 'Остаётся полностью у вас';
+      stat2Note.textContent = 'Остаётся полностью у тебя';
 
-      updateCpaBlock('split');
-      renderSchedule(rows);
+      formulaDescText.innerHTML = 'Каждый месяц на всю сумму начисляется доход <code>Остаток × (Ставка / 12)</code> с учётом повышенной ставки в первые 2 месяца.';
+      updateCpaBlock('skip');
+      renderSchedule(rows, false);
       return;
     }
 
@@ -331,8 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stat1Note.textContent = `В конце срока погасить: ${formatRub(lastBalloon)}`;
     } else {
       const totalInstallmentCost = price * (1 + markupPct / 100);
-      const markupRub = totalInstallmentCost - price;
-      totalExtraCosts += markupRub;
+      totalExtraCosts += totalInstallmentCost - price;
 
       const downPaymentRub = totalInstallmentCost * (downPaymentPct / 100);
       const monthlyPayment = Math.max(0, totalInstallmentCost - downPaymentRub) / months;
@@ -364,8 +523,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `Скидка в день покупки: ${formatRub(cashDiscountRub)}`
         : 'Без скидки за оплату сразу';
 
-    depositIncomeText.textContent = `+${formatRub(totalInterestEarned)}`;
-    costLossText.textContent = `-${formatRub(totalNegative)}`;
+    barLeftLabel.innerHTML = `Доход от вклада: <strong>+${formatRub(totalInterestEarned)}</strong>`;
+    barRightLabel.innerHTML = `Сборы и упущ. скидка: <strong>-${formatRub(totalNegative)}</strong>`;
 
     const scale = totalInterestEarned + totalNegative;
     if (scale > 0) {
@@ -380,7 +539,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (advantage > 50) {
       verdictLabel.textContent = 'Итоговая выгода к выбранному месяцу';
       winnerBadge.textContent = currentMode === 'credit' ? 'Кредитка + Вклад лучше' : 'Рассрочка + Вклад лучше';
-      winnerBadge.classList.remove('amber');
       netBenefitValue.textContent = `+${formatRub(advantage)}`;
       heroSubtext.textContent = 'Доход по вкладу перекрывает скидку за оплату сразу, наценку и сборы.';
       updateCpaBlock(currentMode === 'credit' ? 'credit' : 'split');
@@ -388,19 +546,20 @@ document.addEventListener('DOMContentLoaded', () => {
       verdictLabel.textContent = 'Выгоднее оплатить сразу за свои деньги';
       winnerBadge.textContent = 'Оплата сразу побеждает';
       winnerBadge.classList.add('amber');
+      netBenefitValue.classList.add('amber');
       netBenefitValue.textContent = `+${formatRub(Math.abs(advantage))}`;
       heroSubtext.textContent = 'Скидка за оплату сразу или сборы делают рассрочку невыгодной.';
       updateCpaBlock('cash');
     } else {
       verdictLabel.textContent = 'Оба варианта практически равны по деньгам';
       winnerBadge.textContent = 'Паритет';
-      winnerBadge.classList.remove('amber');
       netBenefitValue.textContent = '0 ₽';
       heroSubtext.textContent = 'Разница минимальна — выбирай тот способ оплаты, который удобнее.';
       updateCpaBlock('split');
     }
 
-    renderSchedule(rows);
+    formulaDescText.innerHTML = 'Каждый месяц на остаток начисляется доход <code>Остаток × (Ставка / 12)</code> с учётом повышенной ставки в первые 2 месяца, после чего списывается платёж.';
+    renderSchedule(rows, false);
   }
 
   calculate();
