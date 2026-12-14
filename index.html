@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рассрочка Стратег — Рассрочка, Кредитка и Вклад | AppLab</title>
+  <meta name="description" content="Честный финансовый калькулятор от AppLab: что выгоднее — купить в рассрочку или по кредитке без % и положить деньги на вклад, или оплатить сразу со скидкой." />
+  <link rel="canonical" href="https://exkluzive88.github.io/rassrochka-strateg/" />
+
+  <!-- Open Graph для репостов в ВК и Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://exkluzive88.github.io/rassrochka-strateg/" />
+  <meta property="og:title" content="Рассрочка Стратег — Рассрочка и кредитка против вклада" />
+  <meta property="og:description" content="Посчитай до рубля, что выгоднее: оплата частями + вклад или покупка сразу со скидкой." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Шапка экосистемы AppLab -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Рассрочка Стратег</h1>
+          <p class="brand-subtitle">Рассрочка, кредитка или оплата сразу</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="https://exkluzive88.github.io/ipoteka-strateg/" class="eco-link" title="Перейти в Ипотечный Стратег">Ипотека ↗</a>
+        <span class="applab-badge">AppLab</span>
+      </div>
+    </header>
+
+    <!-- Выбор режима расчёта -->
+    <section class="card modes-card">
+      <div class="modes-grid" role="tablist" aria-label="Режимы расчёта">
+        <button type="button" class="mode-btn active" data-mode="split">Рассрочка / частями + Вклад</button>
+        <button type="button" class="mode-btn" data-mode="credit">Кредитка без % + Вклад</button>
+        <button type="button" class="mode-btn" data-mode="cash">Оплата сразу</button>
+        <button type="button" class="mode-btn" data-mode="skip">Если не покупать</button>
+      </div>
+      <p class="hint mode-hint" id="modeHint">
+        Покупаешь частями без процентов, а деньги лежат на вкладе или накопительном счёте и приносят доход, пока списываются платежи.
+      </p>
+    </section>
+
+    <!-- Главная акцентная карточка результата -->
+    <section class="hero-card" aria-live="polite">
+      <div class="hero-top">
+        <span class="hero-label" id="verdictLabel">Итоговая выгода к выбранному месяцу</span>
+        <span class="hero-pill" id="winnerBadge">Рассрочка побеждает</span>
+      </div>
+
+      <div class="hero-main-value" id="netBenefitValue">+0 ₽</div>
+      <p class="hero-hint" id="heroSubtext">
+        Разница в рублях между лучшим и худшим вариантом на конец выбранного срока с учётом всех процентов, списаний и скидок.
+      </p>
+
+      <!-- Сравнительная полоса -->
+      <div class="comparison-bar-wrap" id="comparisonWrap">
+        <div class="comparison-labels">
+          <span class="label-green">Доход от вклада: <strong id="depositIncomeText">+0 ₽</strong></span>
+          <span class="label-amber">Сборы и упущ. скидка: <strong id="costLossText">-0 ₽</strong></span>
+        </div>
+        <div class="comparison-track">
+          <div class="bar-segment bar-green" id="greenBar" style="width: 50%;"></div>
+          <div class="bar-segment bar-amber" id="amberBar" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- Мини-сводка показателей -->
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <span class="stat-title" id="stat1Title">Рассрочка / частями + Вклад</span>
+          <span class="stat-value" id="stat1Value">0 ₽</span>
+          <span class="stat-note" id="stat1Note">Итоговый расход с учётом %</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-title" id="stat2Title">Оплата сразу (со скидкой)</span>
+          <span class="stat-value" id="stat2Value">0 ₽</span>
+          <span class="stat-note" id="stat2Note">С учётом скидки в день покупки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 1: Параметры покупки -->
+    <section class="card">
+      <h2 class="section-title">1. Параметры покупки и оплаты</h2>
+
+      <div class="input-group">
+        <div class="input-header">
+          <label for="priceInput">Цена товара, ₽</label>
+          <span class="input-hint" id="priceFormatted">120 000 ₽</span>
+        </div>
+        <input type="number" id="priceInput" value="120000" min="0" max="50000000" step="1000" />
+        <input type="range" id="priceRange" value="120000" min="5000" max="1500000" step="5000" />
+        <p class="hint">Итоговая цена в магазине до скидок или рассрочки — вводи сумму в рублях.</p>
+      </div>
+
+      <div class="two-cols">
+        <div class="input-group">
+          <label for="monthsInput" id="monthsLabel">Срок рассрочки или оплаты частями, мес.</label>
+          <input type="number" id="monthsInput" value="6" min="1" max="60" step="1" />
+          <p class="hint" id="monthsHint">На сколько месяцев делится покупка — например, 2, 4, 6 или 12 месяцев.</p>
+        </div>
+
+        <div class="input-group">
+          <label for="cashDiscountInput">Скидка при оплате сразу, %</label>
+          <input type="number" id="cashDiscountInput" value="3" min="0" max="95" step="0.5" />
+          <p class="hint">Насколько дешевле отдадут товар, если заплатить сразу целиком, а не делить платёж на части.</p>
+        </div>
+      </div>
+
+      <!-- Поля только для рассрочки / частями -->
+      <div class="two-cols" id="splitFields">
+        <div class="input-group">
+          <label for="downPaymentInput">Первый взнос, %</label>
+          <input type="number" id="downPaymentInput" value="25" min="0" max="95" step="5" />
+          <p class="hint">Часть цены, которую нужно отдать сразу (например, 25% в «Долями» или «Яндекс Сплите»).</p>
+        </div>
+        <div class="input-group">
+          <label for="markupInput">Скрытая наценка, %</label>
+          <input type="number" id="markupInput" value="0" min="0" max="100" step="0.5" />
+          <p class="hint">Если при оформлении рассрочки цена товара становится выше, чем при оплате сразу.</p>
+        </div>
+      </div>
+
+      <!-- Поля только для кредитки -->
+      <div class="two-cols hidden" id="creditFields">
+        <div class="input-group">
+          <label for="minPaymentInput">Обязательный платёж в месяц, %</label>
+          <input type="number" id="minPaymentInput" value="3" min="0" max="50" step="0.5" />
+          <p class="hint">Минимальная часть долга, которую банк требует вносить каждый месяц (обычно 2–8%), чтобы не потерять льготный период.</p>
+        </div>
+        <div class="input-group">
+          <label for="balloonDisplay">Платёж в конце льготного срока</label>
+          <input type="text" id="balloonDisplay" value="0 ₽" readonly class="readonly-input" />
+          <p class="hint">Сумма, которую нужно перевести с вклада на карту в последний месяц, чтобы банк не начислил проценты.</p>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="serviceFeeInput">Сервисный сбор или плата за карту, ₽</label>
+        <input type="number" id="serviceFeeInput" value="0" min="0" max="500000" step="100" />
+        <p class="hint">Комиссия сервиса оплаты частями, годовое обслуживание или страховка карты — чтобы считать честную выгоду без сюрпризов.</p>
+      </div>
+    </section>
+
+    <!-- Блок 2: Условия вклада -->
+    <section class="card">
+      <h2 class="section-title">2. Условия вклада или накопительного счёта</h2>
+
+      <div class="two-cols">
+        <div class="input-group">
+          <label for="depositRateInput">Ставка по вкладу / счёту, % годовых</label>
+          <input type="number" id="depositRateInput" value="18" min="0" max="60" step="0.5" />
+          <p class="hint">Под какой процент лежат твои деньги на накопительном счёте или вкладе, пока ты гасишь покупку.</p>
+        </div>
+        <div class="input-group">
+          <label for="promoRateInput">Повышенная ставка в первые 2 мес., %</label>
+          <input type="number" id="promoRateInput" value="21" min="0" max="60" step="0.5" />
+          <p class="hint">Приветственная ставка по накопительному счёту на первые 2 месяца, после которой начисляется обычный процент (0 — если нет).</p>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="capitalizationCheck" checked />
+          <span>Оставлять проценты на счёте</span>
+        </label>
+        <p class="hint">Начисленные проценты остаются на счёте и в следующем месяце тоже приносят доход.</p>
+      </div>
+    </section>
+
+    <!-- Динамический партнёрский CPA-блок -->
+    <section class="card cta-card">
+      <div class="cta-content">
+        <span class="cta-badge">Инструмент выгоды</span>
+        <h3 class="cta-title" id="ctaTitle">Накопительный счёт с процентами на остаток</h3>
+        <p class="cta-desc" id="ctaDesc">
+          Чтобы схема с вкладом сработала без потерь, выбирай счёт с удобным снятием на ежемесячные платежи.
+        </p>
+      </div>
+      <div class="cta-buttons">
+        <a href="#" id="ctaBtnPrimary" class="btn-primary" target="_blank" rel="noopener noreferrer">Подобрать вклад / счёт</a>
+        <a href="#" id="ctaBtnSecondary" class="btn-secondary" target="_blank" rel="noopener noreferrer">Кредитки без %</a>
+      </div>
+    </section>
+
+    <!-- Раскрывающийся блок с формулой, графиком и Полным разбором -->
+    <details class="card formula-details" id="formulaDetails">
+      <summary class="formula-summary">
+        <div>
+          <span>Как это посчитано (формула и график по месяцам)</span>
+          <p class="hint">Нажмите, чтобы раскрыть пошаговый расчёт по месяцам, учёт уменьшения остатка на счёте и правила начисления процентов.</p>
+        </div>
+        <span class="chevron" aria-hidden="true">▼</span>
+      </summary>
+
+      <div class="formula-body">
+        <p>
+          <strong>Логика расчёта:</strong> В день покупки деньги размещаются на счёте за вычетом первого взноса (если он есть). Каждый месяц начисляется доход <code>Остаток × (Ставка / 12)</code> с учётом приветственной ставки в первые 2 месяца, после чего списывается платёж по рассрочке или кредитке.
+        </p>
+
+        <div class="table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Мес.</th>
+                <th>Остаток на счёте</th>
+                <th>Доход %</th>
+                <th>Платёж</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Платный модуль «Полный разбор» -->
+        <div class="pro-lock-box" id="proLockBox">
+          <div class="pro-lock-info">
+            <span class="pro-badge">Полный разбор • 249 ₽</span>
+            <p class="pro-title">Открыть весь график до конца срока</p>
+            <p class="hint">Разовая оплата через ЮKassa (СБП или карта). Доступ сохраняется в браузере навсегда.</p>
+          </div>
+          <button type="button" id="buyFullBtn" class="btn-pro">Открыть за 249 ₽</button>
+        </div>
+        <p class="hint status-msg hidden" id="paymentStatusMsg"></p>
+      </div>
+    </details>
+
+    <!-- Футер экосистемы -->
+    <footer class="footer">
+      <p>Расчёт носит информационный характер и не является публичной офертой.</p>
+      <p class="copyright">© 2026 <strong>AppLab</strong> • Разработка: <strong>Хардиков С. А.</strong></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
