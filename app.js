@@ -108,7 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const formatRub = (num) => `${Math.round(num).toLocaleString('ru-RU')} ₽`;
 
-  // Чек-лист безопасности
   safetyChecks.forEach((chk) => {
     chk.addEventListener('change', () => {
       const checkedCount = Array.from(safetyChecks).filter((c) => c.checked).length;
@@ -121,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
     paymentStatusMsg.classList.remove('hidden');
   }
 
-  // Проверка возврата после оплаты в ЮKassa
   async function checkPaymentReturn() {
     const params = new URLSearchParams(window.location.search);
     const paymentId = params.get('payment_id') || sessionStorage.getItem('pending_payment_id');
@@ -352,7 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
     winnerBadge.classList.remove('amber', 'danger');
     amberBar.classList.remove('danger');
 
-    // ========== РЕЖИМ «ДО ЗАРПЛАТЫ (СПЛИТ + КРЕДИТКА)» ==========
     if (currentMode === 'payday') {
       comparisonWrap.classList.remove('hidden');
       const totalCost = price * (1 + markupPct / 100) + serviceFee;
@@ -417,7 +414,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // ========== ОСТАЛЬНЫЕ РЕЖИМЫ ==========
     const cashDiscountRub = price * (cashDiscountPct / 100);
     const netCashOutflow = price - cashDiscountRub;
 
