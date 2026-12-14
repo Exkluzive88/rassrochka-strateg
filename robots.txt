@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Clean-param: payment_id&utm_source&utm_medium&utm_campaign&erid /
+
+Sitemap: https://exkluzive88.github.io/rassrochka-strateg/sitemap.xml
