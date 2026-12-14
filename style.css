@@ -767,33 +767,3 @@ body {
     grid-template-columns: 1fr;
   }
 }
-
-app
-// ================= НАСТРОЙКИ ПРОЕКТА =================
-const CONFIG = {
-  // Вставь URL своего Cloudflare Worker для оплаты через ЮKassa
-  workerUrl: 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev',
-
-  // Реферальные ссылки Пампаду (площадка: калькулятор рассрочка и вклад, siteId=31998)
-  links: {
-    // Вклады и накопительные счета
-    savings: 'https://trk.ppdu.ru/click?uid=375059&oid=2685&erid=2SDnjck9Tog&siteId=31998',       // Яндекс Сейвы
-    ozonSavings: 'https://trk.ppdu.ru/click/QAfZ5oBt?erid=2SDnjf2bXCw&siteId=31998',              // Ozon Банк — Вклады
-    finuslugiSavings: 'https://trk.ppdu.ru/click/1OJn5ao8?erid=LjN8K926V&siteId=31998',           // Финуслуги — Вклад
-    mkbSavings: 'https://trk.ppdu.ru/click/pji06UQu?erid=*&siteId=31998',                         // МКБ — Вклад «Преимущество+»
-    gpbSavings: 'https://trk.ppdu.ru/click/L1x122vr?erid=2SDnjcaGMJR&siteId=31998',               // Газпромбанк — Новые деньги
-
-    // Кредитки без % и сплит
-    credit: 'https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998',                   // Яндекс Пэй — Супер Сплит
-    uralsibCredit: 'https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998',            // Уралсиб — 120 дней без %
-    otpCredit: 'https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998',                // ОТП Банк — 120 дней без %
-    renaissanceCredit: 'https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998',        // Ренессанс — 115 дней без %
-    urbanCredit: 'https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998',              // Кредит Европа — URBAN CARD
-
-    // Дебетовая карта и кредит на ремонт
-    cashback: 'https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998',                 // Альфа-Банк — Дебетовая / Семейный счёт
-    renovation: 'https://trk.ppdu.ru/click/dqtIRoPb?erid=2SDnjdycyHE&siteId=31998'                // Альфа-Банк — Кредит на ремонт
-  },
-
-  storageKey: 'applab_rassrochka_full_unlocked_v1'
-};
