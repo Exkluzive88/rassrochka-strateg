@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Рассрочка Стратег — калькулятор рассрочки, сплита и вклада | AppLab</title>
+  <title>Рассрочка Стратег — калькулятор рассрочки, сплита, кредитки и вклада | AppLab</title>
   <meta
     name="description"
-    content="Посчитай, что выгоднее: рассрочка, сплит или кредитка с доходом по вкладу, оплата сразу со скидкой, режим «До зарплаты» или отложенная покупка."
+    content="Посчитай, что выгоднее: рассрочка, сплит или кредитка с доходом по вкладу, оплата сразу со скидкой и кэшбэком, режим «До зарплаты» или отложенная покупка."
   />
   <meta property="og:title" content="Рассрочка Стратег — AppLab" />
   <meta
@@ -23,13 +23,18 @@
   <div class="app-shell">
     <header class="topbar glass-card">
       <div class="brand-block">
-        <div class="brand-badge">APPLAB • FUTURE FINTECH</div>
+        <div class="brand-top-row">
+          <div class="brand-badge">APPLAB • УМНЫЕ ФИНАНСЫ</div>
+          <a class="eco-link" href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank" rel="noopener noreferrer">
+            Ипотечный Стратег ↗
+          </a>
+        </div>
         <div class="brand-title-row">
           <h1>Рассрочка Стратег</h1>
-          <span class="version-pill">v2.0</span>
+          <span class="version-pill">v2.1</span>
         </div>
         <p class="subtitle">
-          Честный расчёт рассрочки, сплита, кредитки и вклада — с проверкой нагрузки на зарплату и чек-листом безопасности.
+          Честный расчёт рассрочки, сплита, кредитки и вклада — с проверкой нагрузки на зарплату, кэшбэком и чек-листом безопасности.
         </p>
       </div>
 
@@ -50,7 +55,7 @@
       <section class="left-column" aria-label="Параметры расчёта">
         <div class="glass-card panel">
           <div class="panel-head">
-            <h2>Параметры покупки</h2>
+            <h2 id="paramsPanelTitle">Параметры покупки</h2>
             <span class="chip-tag">Ввод данных</span>
           </div>
 
@@ -59,36 +64,36 @@
               <label for="priceInput">Стоимость покупки, ₽</label>
               <span class="live-amount" id="priceFormatted">120 000 ₽</span>
             </div>
-            <input type="number" id="priceInput" class="input-control" value="120000" min="0" max="50000000" step="1000" />
+            <input type="number" id="priceInput" class="input-control" value="120000" min="0" max="50000000" step="1000" inputmode="numeric" />
             <input type="range" id="priceRange" class="range-control" value="120000" min="5000" max="1500000" step="5000" />
           </div>
 
-          <div class="two-col-fields">
-            <div class="field-group">
+          <div class="two-col-fields" id="monthsAndDiscountRow">
+            <div class="field-group" id="monthsGroup">
               <label for="monthsInput" id="monthsLabel">Срок рассрочки / сплита, мес.</label>
-              <input type="number" id="monthsInput" class="input-control" value="6" min="1" max="60" step="1" />
+              <input type="number" id="monthsInput" class="input-control" value="6" min="1" max="60" step="1" inputmode="numeric" />
               <p class="field-hint" id="monthsHint">На сколько месяцев делится покупка — например, 2, 4, 6 или 12.</p>
             </div>
 
             <div class="field-group" id="discountGroup">
               <label for="cashDiscountInput">Скидка за оплату сразу, %</label>
-              <input type="number" id="cashDiscountInput" class="input-control" value="5" min="0" max="95" step="0.5" />
-              <p class="field-hint">Сколько % уступит продавец при оплате всей суммы в первый день.</p>
+              <input type="number" id="cashDiscountInput" class="input-control" value="5" min="0" max="95" step="0.5" inputmode="decimal" />
+              <p class="field-hint">Скидка магазина за оплату наличными или СБП в день покупки.</p>
             </div>
           </div>
 
-          <!-- Поля режимов Рассрочка / Оплата сразу -->
+          <!-- Поля режима Рассрочка + Вклад и До зарплаты -->
           <div id="splitFields" class="two-col-fields">
             <div class="field-group">
               <label for="downPaymentInput">Первый взнос, %</label>
-              <input type="number" id="downPaymentInput" class="input-control" value="15" min="0" max="95" step="1" />
+              <input type="number" id="downPaymentInput" class="input-control" value="15" min="0" max="95" step="1" inputmode="decimal" />
               <p class="field-hint">Доля суммы, которую спишут сразу при оформлении.</p>
             </div>
 
             <div class="field-group">
               <label for="markupInput">Скрытая наценка / комиссия, %</label>
-              <input type="number" id="markupInput" class="input-control" value="0" min="0" max="100" step="0.5" />
-              <p class="field-hint">Если товар в рассрочку дороже базовой цены без скидки.</p>
+              <input type="number" id="markupInput" class="input-control" value="0" min="0" max="100" step="0.5" inputmode="decimal" />
+              <p class="field-hint">Если товар в рассрочку/сплит дороже обычной цены или есть % комиссия сервиса. Не дублируй со скидкой.</p>
             </div>
           </div>
 
@@ -97,7 +102,7 @@
             <div class="two-col-fields">
               <div class="field-group">
                 <label for="minPaymentInput">Обязательный платёж в мес., %</label>
-                <input type="number" id="minPaymentInput" class="input-control" value="5" min="0" max="50" step="0.5" />
+                <input type="number" id="minPaymentInput" class="input-control" value="5" min="0" max="50" step="0.5" inputmode="decimal" />
                 <p class="field-hint">Обычно 3–10% от остатка задолженности по кредитке.</p>
               </div>
 
@@ -114,17 +119,21 @@
             <div class="two-col-fields">
               <div class="field-group">
                 <label for="salaryBudgetInput">Свободно на покупку с зарплаты, ₽/мес</label>
-                <input type="number" id="salaryBudgetInput" class="input-control" value="25000" min="0" max="5000000" step="1000" />
+                <input type="number" id="salaryBudgetInput" class="input-control" value="25000" min="0" max="5000000" step="1000" inputmode="numeric" />
                 <p class="field-hint">Комфортный лимит из ежемесячного дохода без ущерба для жизни.</p>
               </div>
 
-              <div class="field-group">
+              <div class="field-group" id="bridgeGraceGroup">
                 <label for="bridgeGraceInput">Льготный период кредитки, мес.</label>
-                <div id="bridgeGraceGroup">
-                  <input type="number" id="bridgeGraceInput" class="input-control" value="4" min="1" max="12" step="1" />
-                  <p class="field-hint">На сколько месяцев можно растянуть часть платежей без %.</p>
-                </div>
+                <input type="number" id="bridgeGraceInput" class="input-control" value="4" min="1" max="12" step="1" inputmode="numeric" />
+                <p class="field-hint">На сколько месяцев можно растянуть часть платежей без %.</p>
               </div>
+            </div>
+
+            <div class="field-group" id="paydayMinPayGroup">
+              <label for="paydayMinPaymentInput">Обязательный платёж по кредитке в мес., %</label>
+              <input type="number" id="paydayMinPaymentInput" class="input-control" value="5" min="0" max="50" step="0.5" inputmode="decimal" />
+              <p class="field-hint">Обычно 3–8% от текущего долга по кредитке — важно вносить каждый месяц, чтобы не слетел льготный период.</p>
             </div>
 
             <label class="toggle-row">
@@ -133,9 +142,31 @@
             </label>
           </div>
 
+          <!-- Уникальные поля режима Оплата сразу -->
+          <div id="cashOnlyFields" class="hidden">
+            <div class="two-col-fields">
+              <div class="field-group">
+                <label for="cashbackPctInput">Кэшбэк по твоей карте, %</label>
+                <input type="number" id="cashbackPctInput" class="input-control" value="3" min="0" max="50" step="0.5" inputmode="decimal" />
+                <p class="field-hint">Обычный (1–2%) или повышенный кэшбэк в категории покупки (3–10%).</p>
+              </div>
+
+              <div class="field-group">
+                <label for="cashbackLimitInput">Лимит кэшбэка в месяц, ₽</label>
+                <input type="number" id="cashbackLimitInput" class="input-control" value="5000" min="0" max="500000" step="500" inputmode="numeric" />
+                <p class="field-hint">У обычных карт лимит 3 000–5 000 ₽/мес, у премиальных — до 15 000–30 000 ₽.</p>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="stackDiscountCheck" />
+              <span>Скидка магазина суммируется с кэшбэком по карте (оплата картой, не СБП)</span>
+            </label>
+          </div>
+
           <div class="field-group" id="feeGroup">
             <label for="serviceFeeInput">Доп. сборы / страховка / подписка, ₽</label>
-            <input type="number" id="serviceFeeInput" class="input-control" value="0" min="0" max="500000" step="100" />
+            <input type="number" id="serviceFeeInput" class="input-control" value="0" min="0" max="500000" step="100" inputmode="numeric" />
             <p class="field-hint">Разовые или суммарные расходы за обслуживание, смс или страховку.</p>
           </div>
         </div>
@@ -150,13 +181,13 @@
           <div class="two-col-fields">
             <div class="field-group">
               <label for="depositRateInput">Базовая ставка, % годовых</label>
-              <input type="number" id="depositRateInput" class="input-control" value="18" min="0" max="60" step="0.5" />
+              <input type="number" id="depositRateInput" class="input-control" value="18" min="0" max="60" step="0.5" inputmode="decimal" />
               <p class="field-hint">Основная ставка по счёту или вкладу.</p>
             </div>
 
             <div class="field-group">
               <label for="promoRateInput">Приветственная ставка (1–2 мес.), %</label>
-              <input type="number" id="promoRateInput" class="input-control" value="21" min="0" max="60" step="0.5" />
+              <input type="number" id="promoRateInput" class="input-control" value="21" min="0" max="60" step="0.5" inputmode="decimal" />
               <p class="field-hint">Повышенная ставка в первые два месяца (если нет — поставь как базовую).</p>
             </div>
           </div>
@@ -238,12 +269,12 @@
         <details class="glass-card schedule-panel" id="formulaDetails" open>
           <summary class="schedule-summary">
             <div>
-              <h2>График по месяцам</h2>
+              <h2 id="scheduleTitle">График по месяцам</h2>
               <p class="formula-note" id="formulaDescText">
                 Каждый месяц на остаток начисляется доход <code>Остаток × (Ставка / 12)</code> с учётом повышенной ставки в первые 2 месяца, после чего списывается платёж.
               </p>
             </div>
-            <span class="chip-tag">Расписание</span>
+            <span class="chip-tag" id="scheduleTag">Расписание</span>
           </summary>
 
           <div class="table-scroll">
@@ -276,7 +307,7 @@
 
         <!-- Партнёрский блок -->
         <div class="glass-card cta-panel">
-          <div class="cta-badge">ПОДОБРАННЫЕ ИНСТРУМЕНТЫ</div>
+          <div class="cta-badge">ПОДОБРАННЫЕ ИНСТРУМЕНТЫ • РЕКЛАМА</div>
           <h2 id="ctaTitle">Накопительный счёт или вклад с высоким %</h2>
           <p id="ctaDesc">Выбирай банк, в котором у тебя ещё нет счёта — так часто дают повышенную приветственную ставку.</p>
           <div class="cta-actions">
@@ -286,15 +317,59 @@
             <a id="ctaBtnSecondary" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer nofollow">
               Ozon Банк — Вклад
             </a>
+            <a id="ctaBtnPremium" class="btn-premium" href="https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998" target="_blank" rel="noopener noreferrer nofollow">
+              ОТП Premium — кэшбэк на покупки
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer-note">
-      <span>Рассрочка Стратег • AppLab</span>
-      <span>Расчёт носит информационно-аналитический характер и не является индивидуальной финансовой рекомендацией.</span>
+    <!-- ПРОФЕССИОНАЛЬНЫЙ ПОДВАЛ -->
+    <footer class="site-footer glass-card">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">AppLab • Финансовые калькуляторы</div>
+          <p class="footer-text">
+            Независимые веб-инструменты для точного расчёта личных финансов: без навязывания банков, скрытых формул и сложных терминов.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">Сервисы AppLab</div>
+          <ul class="footer-links">
+            <li><a href="https://exkluzive88.github.io/rassrochka-strateg/">Рассрочка Стратег</a></li>
+            <li><a href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank" rel="noopener noreferrer">Ипотечный Стратег ↗</a></li>
+            <li><a href="https://vk.ru/app54954676" target="_blank" rel="noopener noreferrer">Мини-приложение ВК ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">Документы и право</div>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-modal="privacy">Политика конфиденциальности</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal="terms">Пользовательское соглашение</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal="ads">О партнёрских ссылках и рекламе</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AppLab • Все права защищены</span>
+        <span>Расчёты носят информационно-аналитический характер, не являются публичной офертой (ст. 437 ГК РФ) и индивидуальной инвестиционной рекомендацией.</span>
+      </div>
     </footer>
+  </div>
+
+  <!-- Модальное окно для правовой информации -->
+  <div class="modal-backdrop hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <h3 id="legalModalTitle">Информация</h3>
+        <button type="button" class="modal-close" id="legalModalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>
