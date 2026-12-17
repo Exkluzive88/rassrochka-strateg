@@ -1,0 +1,149 @@
+{
+  "updatedAt": "2026-12-17",
+  "cbKeyRate": 21.0,
+  "deposits": [
+    {
+      "id": "finuslugi",
+      "bankId": "finuslugi",
+      "bankName": "Финуслуги",
+      "productName": "Финуслуги — Вклад",
+      "promoRate": 22.0,
+      "promoMonths": 3,
+      "baseRate": 19.5,
+      "minAmount": 10000,
+      "note": "Повышенная ставка на первый вклад онлайн",
+      "url": "https://trk.ppdu.ru/click/1OJn5ao8?erid=LjN8K926V&siteId=31998"
+    },
+    {
+      "id": "yandex_save",
+      "bankId": "yandex",
+      "bankName": "Яндекс Банк",
+      "productName": "Яндекс Сейвы",
+      "promoRate": 21.0,
+      "promoMonths": 2,
+      "baseRate": 17.0,
+      "minAmount": 1000,
+      "note": "Ежедневный % и свободное снятие без потери дохода",
+      "url": "https://trk.ppdu.ru/click?uid=375059&oid=2685&erid=2SDnjck9Tog&siteId=31998"
+    },
+    {
+      "id": "ozon_deposit",
+      "bankId": "ozon",
+      "bankName": "Ozon Банк",
+      "productName": "Ozon Банк — Вклад",
+      "promoRate": 20.5,
+      "promoMonths": 2,
+      "baseRate": 18.0,
+      "minAmount": 10000,
+      "note": "Высокая ставка для новых вкладчиков",
+      "url": "https://trk.ppdu.ru/click/QAfZ5oBt?erid=2SDnjf2bXCw&siteId=31998"
+    },
+    {
+      "id": "mkb_deposit",
+      "bankId": "mkb",
+      "bankName": "МКБ",
+      "productName": "МКБ — «Преимущество+»",
+      "promoRate": 20.0,
+      "promoMonths": 3,
+      "baseRate": 18.5,
+      "minAmount": 10000,
+      "note": "Надёжный вклад на 3–6 месяцев",
+      "url": "https://trk.ppdu.ru/click/pji06UQu?erid=*&siteId=31998"
+    },
+    {
+      "id": "gpb_deposit",
+      "bankId": "gpb",
+      "bankName": "Газпромбанк",
+      "productName": "Газпромбанк — Новые деньги",
+      "promoRate": 20.5,
+      "promoMonths": 2,
+      "baseRate": 17.5,
+      "minAmount": 15000,
+      "note": "Повышенный % на новые средства",
+      "url": "https://trk.ppdu.ru/click/L1x122vr?erid=2SDnjcaGMJR&siteId=31998"
+    }
+  ],
+  "creditCards": [
+    {
+      "id": "sovcom_180",
+      "bankId": "sovcom",
+      "bankName": "Совкомбанк",
+      "productName": "Совкомбанк — 180 дней без %",
+      "graceMonths": 6,
+      "minPaymentPct": 5,
+      "note": "До 6 месяцев без процентов на покупки",
+      "url": "https://trk.ppdu.ru/click/0acrCX7j?erid=2SDnjcQ4WF2&siteId=31998"
+    },
+    {
+      "id": "otp_120",
+      "bankId": "otp",
+      "bankName": "ОТП Банк",
+      "productName": "ОТП Банк — 120 дней без %",
+      "graceMonths": 4,
+      "minPaymentPct": 5,
+      "note": "4 месяца без % и бесплатное обслуживание",
+      "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998"
+    },
+    {
+      "id": "uralsib_120",
+      "bankId": "uralsib",
+      "bankName": "Уралсиб",
+      "productName": "Уралсиб — 120 дней без %",
+      "graceMonths": 4,
+      "minPaymentPct": 3,
+      "note": "Низкий обязательный платёж 3% в месяц",
+      "url": "https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998"
+    },
+    {
+      "id": "renaissance_115",
+      "bankId": "renaissance",
+      "bankName": "Ренессанс",
+      "productName": "Ренессанс — 115 дней без %",
+      "graceMonths": 4,
+      "minPaymentPct": 5,
+      "note": "Быстрое онлайн-одобрение без визита",
+      "url": "https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998"
+    },
+    {
+      "id": "yandex_split",
+      "bankId": "yandex",
+      "bankName": "Яндекс Пэй",
+      "productName": "Яндекс Супер Сплит",
+      "graceMonths": 6,
+      "isSplit": true,
+      "downPaymentPct": 0,
+      "note": "Оплата частями без первого взноса",
+      "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998"
+    }
+  ],
+  "debitCards": [
+    {
+      "id": "otp_premium",
+      "bankId": "otp",
+      "bankName": "ОТП Банк",
+      "productName": "ОТП Premium — повышенный кэшбэк",
+      "cashbackPct": 5.0,
+      "monthlyLimit": 25000,
+      "hotFromPrice": 100000,
+      "note": "Высокий лимит кэшбэка — идеально для крупных покупок от 100 000 ₽",
+      "url": "https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998"
+    },
+    {
+      "id": "alfa_debit",
+      "bankId": "alfa",
+      "bankName": "Альфа-Банк",
+      "productName": "Альфа-Банк — Дебетовая с кэшбэком",
+      "cashbackPct": 3.0,
+      "monthlyLimit": 5000,
+      "hotFromPrice": 0,
+      "note": "Кэшбэк рублями сразу после покупки",
+      "url": "https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998"
+    }
+  ],
+  "renovationLoan": {
+    "bankId": "alfa",
+    "bankName": "Альфа-Банк",
+    "productName": "Альфа-Банк — Кредит на ремонт и крупные покупки",
+    "url": "https://trk.ppdu.ru/click/dqtIRoPb?erid=2SDnjdycyHE&siteId=31998"
+  }
+}
