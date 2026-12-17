@@ -45,7 +45,7 @@ body {
     radial-gradient(circle at 88% 14%, rgba(167, 139, 250, 0.12), transparent 38%),
     linear-gradient(180deg, #060913 0%, #090e1d 55%, #050811 100%);
   color: var(--text-primary);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -1323,4 +1323,382 @@ body {
   color: #fbbf24;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+
+/* === v3.3: Сравнение в карточках, пошаговый гид и помощник умножения === */
+.wb-fetch-status {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.input-pulse {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.25) !important;
+}
+
+.split-helper-row {
+  margin-top: 6px;
+}
+
+.mul-helper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.input-sm {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.mul-sign {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* Пошаговый гид вместо непонятных галочек */
+.guide-steps {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.guide-steps li strong {
+  color: var(--text-primary);
+}
+
+.traps-details {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+.traps-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-amber);
+  cursor: pointer;
+}
+
+.traps-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Визуальное сравнение в главном блоке */
+.hero-compare-box {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: var(--radius-lg);
+  background: rgba(6, 10, 22, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.hc-label {
+  color: var(--text-secondary);
+}
+
+.hc-bad .hc-val {
+  color: var(--accent-danger);
+  text-decoration: line-through;
+  text-decoration-color: rgba(251, 113, 133, 0.65);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-good .hc-val {
+  color: var(--accent-green);
+  font-size: 16.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-diff {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  font-size: 13px;
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+/* Плашка сравнения внутри каждой карточки рейтинга */
+.rank-compare {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.rank-compare.is-win {
+  background: rgba(52, 211, 153, 0.09);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #d1fae5;
+}
+
+.rank-compare.is-loss {
+  background: rgba(251, 113, 133, 0.09);
+  border-color: rgba(251, 113, 133, 0.26);
+  color: #fecdd3;
+}
+
+
+/* === v3.4: Премиальная типографика (Unbounded + Manrope) и брендовые SVG-значки === */
+.brand-title-row h1 {
+  font-family: "Unbounded", "Manrope", sans-serif;
+  font-size: clamp(23px, 2.9vw, 33px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.verdict-number {
+  font-family: "Unbounded", "Manrope", sans-serif;
+  font-size: clamp(26px, 3.3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.panel-head h2,
+.schedule-summary h2,
+.advanced-summary h2 {
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.brand-badge {
+  gap: 6px;
+}
+
+.eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.social-btn {
+  gap: 8px;
+}
+
+.clear-btn,
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Векторные UI-иконки */
+.ui-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ui-ico-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.ui-ico-xs {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-ico-lg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Брендовые SVG-значки банков и маркетплейсов */
+.brand-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.brand-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-ico-xs {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.brand-ico-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.brand-ico-md {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.brand-ico-lg {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.store-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 6px;
+}
+
+/* Кнопки маркетплейсов с фирменными значками */
+.mp-link {
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
+}
+
+.mp-link[data-mp="ozon"]:hover {
+  border-color: rgba(0, 91, 255, 0.7);
+  background: rgba(0, 91, 255, 0.16);
+  color: #dbeafe;
+}
+
+.mp-link[data-mp="wb"]:hover {
+  border-color: rgba(203, 17, 171, 0.7);
+  background: rgba(203, 17, 171, 0.16);
+  color: #fae8ff;
+}
+
+.mp-link[data-mp="ymarket"]:hover {
+  border-color: rgba(255, 204, 0, 0.7);
+  background: rgba(255, 204, 0, 0.14);
+  color: #fef9c3;
+}
+
+.mp-link[data-mp="dns"]:hover {
+  border-color: rgba(255, 107, 0, 0.7);
+  background: rgba(255, 107, 0, 0.15);
+  color: #ffedd5;
+}
+
+.mp-link[data-mp="mvideo"]:hover {
+  border-color: rgba(227, 18, 53, 0.7);
+  background: rgba(227, 18, 53, 0.15);
+  color: #ffe4e6;
+}
+
+/* Фильтр банков с фирменными значками */
+.bank-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+}
+
+.bank-chip.excluded .brand-ico {
+  opacity: 0.45;
+  filter: grayscale(0.75);
+}
+
+/* Логотипы банков в главном вердикте и карточках рейтинга */
+.verdict-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.verdict-title-wrap .verdict-title {
+  margin-top: 0;
+}
+
+.verdict-brand-logos,
+.rank-brand-stack {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.rank-brand-stack .brand-ico + .brand-ico,
+.verdict-brand-logos .brand-ico + .brand-ico {
+  margin-left: -7px;
+  box-shadow: 0 0 0 2px #0b1326, 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Премиальные металлические медали рейтинга */
+.rank-place {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.rank-place.is-medal {
+  background: transparent;
+  padding: 0;
+}
+
+.rank-place svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.rank-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rank-compare,
+.hc-diff,
+.markup-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rank-compare .ui-ico,
+.hc-diff .ui-ico,
+.markup-banner .ui-ico {
+  margin-top: 2px;
+}
+
+.btn-offer-primary,
+.btn-offer-secondary {
+  gap: 7px;
 }

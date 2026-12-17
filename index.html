@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Рассрочка Стратег v3.0 — рейтинг выгодных карт, вкладов и рассрочек | AppLab</title>
+  <title>Рассрочка Стратег v3.4 — сравнение карт, вкладов и рассрочек Ozon, WB, Я.Маркет | AppLab</title>
   <meta
     name="description"
-    content="Вставь ссылку на товар или цену — калькулятор найдёт скрытую наценку рассрочки и составит рейтинг самых выгодных связок «Карта + Вклад + Срок»."
+    content="Вставь ссылку на товар или цену — калькулятор покажет реальную разницу в рублях и сроках против рассрочки Ozon, Wildberries и Яндекс Маркета."
   />
-  <meta property="og:title" content="Рассрочка Стратег v3.0 — AppLab" />
+  <meta property="og:title" content="Рассрочка Стратег v3.4 — AppLab" />
   <meta
     property="og:description"
-    content="Сравниваем оплату сразу, рассрочку, сплит и связки «Кредитка без % + Вклад» — от самого выгодного процента к невыгодному."
+    content="Сравниваем рассрочку Ozon, WB и Я.Маркета со связками «Карта без % + Вклад» — от самого выгодного варианта к невыгодному."
   />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,17 +30,25 @@
     <header class="topbar glass-card">
       <div class="brand-block">
         <div class="brand-top-row">
-          <div class="brand-badge">APPLAB • УМНЫЕ ФИНАНСЫ</div>
+          <div class="brand-badge">
+            <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.6L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            </svg>
+            <span>APPLAB • УМНЫЕ ФИНАНСЫ</span>
+          </div>
           <a class="eco-link" href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank" rel="noopener noreferrer">
-            Ипотечный Стратег ↗
+            <span>Ипотечный Стратег</span>
+            <svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
         </div>
         <div class="brand-title-row">
           <h1>Рассрочка Стратег</h1>
-          <span class="version-pill">v3.0</span>
+          <span class="version-pill">v3.4</span>
         </div>
         <p class="subtitle">
-          Вставь ссылку или цену товара — покажем скрытую наценку рассрочки и выстроим рейтинг самых выгодных связок «Карта + Вклад + Срок».
+          Вставь ссылку или цену товара — покажем, сколько ты теряешь в рассрочке магазина и как купить дешевле через связку «Карта без % + Вклад».
         </p>
       </div>
     </header>
@@ -45,7 +59,7 @@
         <div class="glass-card panel">
           <div class="panel-head">
             <h2>1. Что и за сколько покупаем?</h2>
-            <span class="chip-tag chip-cyan" id="detectedStoreBadge">Любой магазин</span>
+            <span class="chip-tag chip-cyan store-chip" id="detectedStoreBadge">Любой магазин</span>
           </div>
 
           <div class="field-group">
@@ -58,11 +72,16 @@
                 placeholder="Вставь ссылку с Ozon, WB, Я.Маркета, DNS или напиши название"
                 autocomplete="off"
               />
-              <button type="button" class="clear-btn hidden" id="clearProductBtn" aria-label="Очистить">✕</button>
+              <button type="button" class="clear-btn hidden" id="clearProductBtn" aria-label="Очистить">
+                <svg class="ui-ico ui-ico-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
             </div>
             <p class="field-hint" id="productQueryHint">
-              По ссылке сами определим магазин, подскажем где смотреть цены и дадим поиск этой модели на других площадках.
+              По ссылке сами определим магазин, учтём его скидки (зелёная цена Ozon, Яндекс Пэй, WB Кошелёк) и дадим поиск аналогов.
             </p>
+            <p class="wb-fetch-status hidden" id="wbFetchStatus"></p>
           </div>
 
           <!-- Проверка цены на других площадках -->
@@ -85,10 +104,19 @@
             <div class="field-group">
               <div class="field-label-row">
                 <label for="splitPriceInput">Цена в рассрочку / сплит, ₽</label>
-                <button type="button" class="mini-link-btn" id="clearSplitPriceBtn">Не знаю</button>
+                <button type="button" class="mini-link-btn" id="autoSplitPriceBtn">Не знаю (подставить)</button>
               </div>
               <input type="number" id="splitPriceInput" class="input-control" value="" min="0" max="50000000" step="500" placeholder="Например, 64 500 (если дороже)" inputmode="numeric" />
-              <p class="field-hint" id="splitPriceHint">Итоговая сумма частями, если она выше. Не знаешь — оставь пустым.</p>
+              <div class="split-helper-row">
+                <button type="button" class="mini-link-btn" id="toggleMulHelperBtn">× Посчитать из платежа в месяц</button>
+              </div>
+              <div class="mul-helper hidden" id="mulHelperBox">
+                <input type="number" id="mulMonthlyInput" class="input-control input-sm" placeholder="Платёж ₽/мес" inputmode="numeric" />
+                <span class="mul-sign">×</span>
+                <input type="number" id="mulMonthsInput" class="input-control input-sm" value="6" min="2" max="36" placeholder="Мес." inputmode="numeric" />
+                <button type="button" class="btn-inline" id="applyMulBtn">=</button>
+              </div>
+              <p class="field-hint" id="splitPriceHint">Итоговая сумма частями, если она выше. Не знаешь — нажми «Не знаю».</p>
             </div>
           </div>
 
@@ -122,44 +150,54 @@
             </div>
             <input type="number" id="cashOnHandInput" class="input-control" value="60000" min="0" max="50000000" step="1000" placeholder="0" inputmode="numeric" />
             <p class="field-hint" id="cashOnHandHint">
-              Если деньги на руках есть — покажем, сколько они заработают на вкладе за время рассрочки или кредитки без %. Если денег не хватает — посчитаем комфортный платёж с зарплаты.
+              Если деньги на руках есть — покажем, сколько они заработают на вкладе за время кредитки без %. Если денег нет — сравним платёж и переплату против рассрочки магазина.
             </p>
           </div>
         </div>
 
-        <!-- ПРОВЕРКА СКРЫТЫХ ПОДВОХОВ РАССРОЧКИ -->
+        <!-- ПОШАГОВЫЙ ГИД + СКРЫТЫЕ ДОПЛАТЫ -->
         <div class="glass-card panel">
           <div class="panel-head">
-            <h2>3. Проверка «скрытых подвохов» рассрочки</h2>
-            <span class="chip-tag chip-amber" id="trapsTotalBadge">0 ₽</span>
+            <div>
+              <h2>3. Как не попасть на переплату</h2>
+              <p class="panel-sub" style="margin:4px 0 0;" id="guideSubtitle">Пошаговая подсказка для выбранного магазина</p>
+            </div>
+            <span class="chip-tag chip-amber" id="trapsTotalBadge">Чек-лист</span>
           </div>
-          <p class="panel-sub">Отметь, если магазин или сервис добавляет платные условия к «бесплатной» рассрочке:</p>
 
-          <div class="traps-grid">
-            <label class="trap-item">
-              <input type="checkbox" id="trapSubCheck" />
-              <div class="trap-text">
-                <strong>Платная подписка за сплит / рассрочку</strong>
-                <span>+299 ₽ каждый месяц срока</span>
-              </div>
-            </label>
+          <ol class="guide-steps" id="storeGuideSteps"></ol>
 
-            <label class="trap-item">
-              <input type="checkbox" id="trapInsCheck" />
-              <div class="trap-text">
-                <strong>Навязанная страховка или доп. услуга</strong>
-                <span>+2 500 ₽ разово к сумме покупки</span>
-              </div>
-            </label>
+          <details class="traps-details" id="trapsDetails">
+            <summary class="traps-summary">
+              <span>Нашли платные допы в корзине? Добавить в расчёт</span>
+              <span class="chip-tag chip-amber" id="trapsSumChip">0 ₽</span>
+            </summary>
+            <div class="traps-grid" style="margin-top:10px;">
+              <label class="trap-item">
+                <input type="checkbox" id="trapSubCheck" />
+                <div class="trap-text">
+                  <strong>Платная подписка за сплит / рассрочку</strong>
+                  <span>+299 ₽/мес (бывает у Халвы «Десятка» или длинного сплита)</span>
+                </div>
+              </label>
 
-            <label class="trap-item">
-              <input type="checkbox" id="trapSmsCheck" />
-              <div class="trap-text">
-                <strong>Платное обслуживание / СМС-информирование</strong>
-                <span>+149 ₽ каждый месяц</span>
-              </div>
-            </label>
-          </div>
+              <label class="trap-item">
+                <input type="checkbox" id="trapInsCheck" />
+                <div class="trap-text">
+                  <strong>Навязанная страховка или «Защита покупки»</strong>
+                  <span>+2 500 ₽ разово (проверяй галочки в корзине DNS, М.Видео и банков)</span>
+                </div>
+              </label>
+
+              <label class="trap-item">
+                <input type="checkbox" id="trapSmsCheck" />
+                <div class="trap-text">
+                  <strong>Платное СМС-информирование по карте</strong>
+                  <span>+149 ₽/мес (отключается в приложении банка сразу после получения)</span>
+                </div>
+              </label>
+            </div>
+          </details>
         </div>
 
         <!-- ФИЛЬТР: КАКИЕ БАНКИ У ТЕБЯ УЖЕ ЕСТЬ? -->
@@ -169,7 +207,7 @@
             <span class="chip-tag chip-violet" id="excludedCountBadge">Ни одного</span>
           </div>
           <p class="panel-sub">
-            Отметь банки, где у тебя уже есть карта или счёт — исключим их из рейтинга, чтобы показать только предложения с повышенной ставкой и бонусами для новых клиентов:
+            Отметь банки, где у тебя уже есть карта или счёт — исключим их из рейтинга, чтобы показать только предложения с повышенной ставкой для новых клиентов:
           </p>
           <div class="bank-chips-wrap" id="bankFilterChips"></div>
         </div>
@@ -179,15 +217,15 @@
           <summary class="advanced-summary">
             <div>
               <h2>Настроить параметры вручную</h2>
-              <p class="field-hint" style="margin-top:3px;">Срок рассрочки, первый взнос, комфортный платёж с зарплаты и капитализация</p>
+              <p class="field-hint" style="margin-top:3px;">Срок рассрочки магазина, первый взнос, лимит с зарплаты и капитализация</p>
             </div>
-            <span class="chip-tag">Открыть ▾</span>
+            <span class="chip-tag">Открыть</span>
           </summary>
 
           <div class="advanced-body">
             <div class="two-col-fields">
               <div class="field-group">
-                <label for="monthsInput">Срок рассрочки / сплита, мес.</label>
+                <label for="monthsInput">Срок рассрочки / сплита магазина, мес.</label>
                 <input type="number" id="monthsInput" class="input-control" value="6" min="2" max="36" step="1" inputmode="numeric" />
                 <p class="field-hint">Обычно 2, 4, 6 или 12 месяцев.</p>
               </div>
@@ -220,33 +258,46 @@
             <span class="winner-badge" id="winnerBadge">Выгода +0%</span>
           </div>
 
-          <div class="verdict-title" id="verdictStrategyName">Считаем лучший вариант...</div>
+          <div class="verdict-title-wrap">
+            <div class="verdict-brand-logos" id="verdictBrandLogos"></div>
+            <div class="verdict-title" id="verdictStrategyName">Считаем лучший вариант...</div>
+          </div>
           <div class="verdict-number" id="verdictMainValue">+0 ₽</div>
           <p class="verdict-subtext" id="verdictSubtext"></p>
 
-          <div class="stats-grid">
-            <div class="stat-tile">
-              <span class="stat-title" id="stat1Title">Реальная цена покупки</span>
-              <strong class="stat-value" id="stat1Value">0 ₽</strong>
-              <span class="stat-note" id="stat1Note">С учётом дохода или кэшбэка</span>
+          <!-- Визуальное сравнение: Обычная рассрочка vs Твой лучший вариант -->
+          <div class="hero-compare-box" id="heroCompareBox">
+            <div class="hc-row hc-bad">
+              <span class="hc-label" id="hcStoreLabel">Если брать просто в рассрочку магазина:</span>
+              <strong class="hc-val" id="hcStoreVal">0 ₽</strong>
             </div>
-            <div class="stat-tile">
-              <span class="stat-title" id="stat2Title">Рассрочка магазина</span>
-              <strong class="stat-value" id="stat2Value">0 ₽</strong>
-              <span class="stat-note" id="stat2Note">С учётом наценки и подвохов</span>
+            <div class="hc-row hc-good">
+              <span class="hc-label" id="hcBestLabel">По лучшей связке ниже:</span>
+              <strong class="hc-val" id="hcBestVal">0 ₽</strong>
             </div>
+            <div class="hc-diff" id="hcDiffText"></div>
           </div>
 
           <!-- Полезные и виральные кнопки -->
           <div class="utility-actions">
             <button type="button" class="btn-utility" id="downloadIcsBtn">
-              📅 Напоминание в календарь (.ics)
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Напоминание в календарь (.ics)</span>
             </button>
             <button type="button" class="btn-utility" id="shareCalcBtn">
-              💬 Посоветоваться (скопировать)
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Посоветоваться (скопировать)</span>
             </button>
             <a class="btn-utility btn-utility-tg" id="shareTgBtn" href="#" target="_blank" rel="noopener noreferrer">
-              ✈ В Telegram
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21.4 4.2L2.8 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.8-1.4z" fill="#2AABEE"/>
+              </svg>
+              <span>В Telegram</span>
             </a>
           </div>
           <p class="toast-inline hidden" id="actionToast"></p>
@@ -258,7 +309,7 @@
             <div>
               <h2>Рейтинг связок: карта + вклад + срок</h2>
               <p class="panel-sub" style="margin:4px 0 0;" id="rankingSubtitle">
-                Отсортировано от самого выгодного процента к невыгодному • ставки актуальны на <span id="ratesUpdatedDate">17.12.2026</span>
+                В каждой карточке показано сравнение с обычной покупкой через магазин • ставки на <span id="ratesUpdatedDate">17.12.2026</span>
               </p>
             </div>
             <span class="chip-tag chip-cyan">Реклама</span>
@@ -276,7 +327,7 @@
                 Показываем, сколько денег лежит на вкладе и сколько капает процентов каждый месяц.
               </p>
             </div>
-            <span class="chip-tag">График ▾</span>
+            <span class="chip-tag">График</span>
           </summary>
 
           <div class="table-scroll">
@@ -320,10 +371,18 @@
           <p class="footer-slogan">Ещё больше бесплатных калькуляторов и полезных инструментов — подписывайся:</p>
           <div class="footer-social-btns">
             <a class="social-btn social-btn-vk" href="https://vk.ru/applab_tools" target="_blank" rel="noopener noreferrer">
-              ВКонтакте • Подписаться
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#0077FF"/>
+                <path d="M12.7 16.5c-4.9 0-7.7-3.3-7.8-8.8h2.5c.1 4 1.9 5.7 3.3 6.1V7.7h2.3v3.5c1.4-.2 2.9-1.7 3.4-3.5h2.3c-.4 2.2-2 3.8-3.1 4.4 1.1.5 2.9 1.9 3.6 4.4h-2.6c-.6-1.7-1.9-3-3.6-3.2v3.2h-.3z" fill="#fff"/>
+              </svg>
+              <span>ВКонтакте • Подписаться</span>
             </a>
             <a class="social-btn social-btn-tg" href="https://t.me/applab_tools" target="_blank" rel="noopener noreferrer">
-              Telegram • Подписаться
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#2AABEE"/>
+                <path d="M17.2 7.4L5.8 11.8c-.7.3-.7.7-.1.9l2.9.9 6.8-4.3c.3-.2.6-.1.4.1l-5.5 5-.2 3c.3 0 .4-.1.6-.3l1.5-1.4 3.1 2.3c.6.3 1 .1 1.1-.5l2-9.5c.2-.8-.3-1.2-1.2-.6z" fill="#fff"/>
+              </svg>
+              <span>Telegram • Подписаться</span>
             </a>
           </div>
         </div>
@@ -359,7 +418,11 @@
     <div class="modal-card glass-card">
       <div class="modal-head">
         <h3 id="legalModalTitle">Информация</h3>
-        <button type="button" class="modal-close" id="legalModalClose" aria-label="Закрыть">✕</button>
+        <button type="button" class="modal-close" id="legalModalClose" aria-label="Закрыть">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <div class="modal-body" id="legalModalBody"></div>
     </div>

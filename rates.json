@@ -119,10 +119,10 @@
       "bankId": "yandex",
       "bankName": "Яндекс Пэй",
       "productName": "Яндекс Супер Сплит",
-      "graceMonths": 6,
+      "graceMonths": 12,
       "isSplit": true,
       "downPaymentPct": 0,
-      "note": "Оплата частями без первого взноса",
+      "note": "На Яндекс Маркете даёт 0% до 12 мес. и сохраняет скидку Яндекс Пэй",
       "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998"
     }
   ],
@@ -162,5 +162,10 @@
     "otp",
     "crediteurope"
   ],
-  "ozonNonPartnerMarkupPct": 7.5
+  "ozonNonPartnerMarkupPct": 7.5,
+  "ymarketPartnerBanks": [
+    "yandex"
+  ],
+  "ymarketNonPartnerMarkupPct": 9.0,
+  "wbWalletDiscountPct": 3.1
 }
