@@ -85,6 +85,16 @@
       "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998"
     },
     {
+      "id": "urban_card",
+      "bankId": "crediteurope",
+      "bankName": "Кредит Европа Банк",
+      "productName": "Кредит Европа — URBAN CARD (120 дн. без %)",
+      "graceMonths": 4,
+      "minPaymentPct": 5,
+      "note": "Участвует в зелёной цене Ozon + 4 месяца без %",
+      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998"
+    },
+    {
       "id": "uralsib_120",
       "bankId": "uralsib",
       "bankName": "Уралсиб",
@@ -145,5 +155,12 @@
     "bankName": "Альфа-Банк",
     "productName": "Альфа-Банк — Кредит на ремонт и крупные покупки",
     "url": "https://trk.ppdu.ru/click/dqtIRoPb?erid=2SDnjdycyHE&siteId=31998"
-  }
+  },
+  "ozonPartnerBanks": [
+    "ozon",
+    "sovcom",
+    "otp",
+    "crediteurope"
+  ],
+  "ozonNonPartnerMarkupPct": 7.5
 }

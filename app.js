@@ -93,6 +93,16 @@ const FALLBACK_RATES = {
       "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998"
     },
     {
+      "id": "urban_card",
+      "bankId": "crediteurope",
+      "bankName": "Кредит Европа Банк",
+      "productName": "Кредит Европа — URBAN CARD (120 дн. без %)",
+      "graceMonths": 4,
+      "minPaymentPct": 5,
+      "note": "Участвует в зелёной цене Ozon + 4 месяца без %",
+      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998"
+    },
+    {
       "id": "uralsib_120",
       "bankId": "uralsib",
       "bankName": "Уралсиб",
@@ -153,13 +163,21 @@ const FALLBACK_RATES = {
     "bankName": "Альфа-Банк",
     "productName": "Альфа-Банк — Кредит на ремонт и крупные покупки",
     "url": "https://trk.ppdu.ru/click/dqtIRoPb?erid=2SDnjdycyHE&siteId=31998"
-  }
+  },
+  "ozonPartnerBanks": [
+    "ozon",
+    "sovcom",
+    "otp",
+    "crediteurope"
+  ],
+  "ozonNonPartnerMarkupPct": 7.5
 };
 
 const BANK_FILTER_LIST = [
   { id: 'yandex', label: 'Яндекс' },
   { id: 'sovcom', label: 'Совкомбанк' },
   { id: 'otp', label: 'ОТП Банк' },
+  { id: 'crediteurope', label: 'Кредит Европа' },
   { id: 'alfa', label: 'Альфа-Банк' },
   { id: 'ozon', label: 'Ozon Банк' },
   { id: 'finuslugi', label: 'Финуслуги' },
@@ -172,9 +190,9 @@ const BANK_FILTER_LIST = [
 const STORE_PROFILES = {
   ozon: {
     name: 'Ozon',
-    defaultMarkupPct: 5,
-    cashHint: 'Посмотри зелёную цену с Ozon Картой (или обычную цену без рассрочки).',
-    splitHint: 'Открой в карточке «В рассрочку» и умножь платёж на число месяцев (или оставь пустым).'
+    defaultMarkupPct: 18,
+    cashHint: 'Посмотри зелёную цену (действует с Ozon Картой, Совкомбанком, ОТП и Кредит Европа).',
+    splitHint: 'Нажми «Поделить» и умножь платёж на 6 мес. (обычно +15–21% к зелёной цене) или оставь пустым.'
   },
   wb: {
     name: 'Wildberries',
@@ -604,9 +622,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (totalStoreExtraRub > 0) {
       markupBanner.classList.remove('hidden', 'is-clean');
-      markupBanner.innerHTML = isEstimatedMarkup
-        ? `<strong>Ориентир для ${parsed.profile.name}:</strong> в рассрочке часто зашита скрытая наценка <strong>+${totalStoreExtraPct.toFixed(1)}% (+${formatRub(totalStoreExtraRub)})</strong>. Можешь вписать точную цену с экрана магазина выше.`
-        : `<strong>Обнаружена скрытая переплата рассрочки:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к цене сразу)${totalTrapsRub > 0 ? `, из них ${formatRub(totalTrapsRub)} — отмеченные подвохи` : ''}.`;
+      if (parsed.storeKey === 'ozon') {
+        markupBanner.innerHTML = isEstimatedMarkup
+          ? `<strong>⚠ Осторожно с рассрочкой Ozon («Поделить»):</strong> на 6–24 мес. туда часто зашивают фиксированную доплату <strong>~15–21% (+${formatRub(totalStoreExtraRub)})</strong>, а по кредитке Ozon вместо «до 140 дней» на деле часто дают <strong>до 78 дней</strong>. Ниже — честный расчёт, как забрать <strong>зелёную цену</strong> без переплаты.`
+          : `<strong>⚠ Скрытая переплата в рассрочке Ozon:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к зелёной цене)${totalTrapsRub > 0 ? `, из них ${formatRub(totalTrapsRub)} — отмеченные подвохи` : ''}. Кредитки банков-партнёров ниже сохраняют зелёную цену и дают до 120–180 дней без %.`;
+      } else {
+        markupBanner.innerHTML = isEstimatedMarkup
+          ? `<strong>Ориентир для ${parsed.profile.name}:</strong> в рассрочке часто зашита скрытая наценка <strong>+${totalStoreExtraPct.toFixed(1)}% (+${formatRub(totalStoreExtraRub)})</strong>. Можешь вписать точную цену с экрана магазина выше.`
+          : `<strong>Обнаружена скрытая переплата рассрочки:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к цене сразу)${totalTrapsRub > 0 ? `, из них ${formatRub(totalTrapsRub)} — отмеченные подвохи` : ''}.`;
+      }
     } else {
       markupBanner.classList.remove('hidden');
       markupBanner.classList.add('is-clean');
@@ -638,29 +662,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasFullCash = cashOnHand >= cashPrice;
     const isPartialCash = cashOnHand > 0 && cashOnHand < cashPrice;
 
+    const isOzonStore = parsed.storeKey === 'ozon';
+    const ozonPartners = new Set(ratesDB.ozonPartnerBanks || ['ozon', 'sovcom', 'otp', 'crediteurope']);
+    const ozonNonPartnerPct = ratesDB.ozonNonPartnerMarkupPct || 7.5;
+
     // 1. Связки «Кредитная карта без % + Лучший вклад»
     availCredits.forEach((card) => {
+      const isOzonGreen = isOzonStore && ozonPartners.has(card.bankId);
+      const ozonPenaltyRub = (isOzonStore && !isOzonGreen) ? Math.round(cashPrice * (ozonNonPartnerPct / 100)) : 0;
+      const effPrice = cashPrice + ozonPenaltyRub;
+      const badgeHtml = isOzonStore
+        ? (isOzonGreen
+            ? '<span class="ozon-badge ozon-badge-green">✓ Зелёная цена Ozon</span>'
+            : `<span class="ozon-badge ozon-badge-warn">Без скидки Ozon (+${ozonNonPartnerPct}%)</span>`)
+        : '';
+
       if (card.isSplit) {
         const dep = pickBestDeposit(months);
-        const sim = simulateSplitDeposit(cashPrice, cashOnHand, card.downPaymentPct || 0, months, dep, capitalize);
-        const benefitRub = sim.totalInterest;
+        const sim = simulateSplitDeposit(effPrice, cashOnHand, card.downPaymentPct || 0, months, dep, capitalize);
+        const benefitRub = sim.totalInterest - ozonPenaltyRub;
         const benefitPct = (benefitRub / cashPrice) * 100;
-        const missing = Math.max(0, cashPrice - cashOnHand);
+        const missing = Math.max(0, effPrice - cashOnHand);
         const needMonthly = missing > 0 ? missing / months : 0;
+
+        let desc = cashOnHand > 0
+          ? `Покупаешь частями по цене сразу, а ${formatRub(cashOnHand)} лежат на вкладе под ${dep.promoRate}% (первые ${dep.promoMonths} мес.) и приносят +${formatRub(sim.totalInterest)}.`
+          : `Делит покупку на ${months} мес. по ${formatRub(effPrice / months)}/мес без первого взноса.`;
+        if (ozonPenaltyRub > 0) {
+          desc = `На Ozon спишется обычная цена без зелёной скидки (+${formatRub(ozonPenaltyRub)}), что уменьшает итоговую выгоду (доход по вкладу +${formatRub(sim.totalInterest)}).`;
+        }
 
         strategies.push({
           id: `${card.id}_${dep.id}`,
           type: 'split_combo',
           title: cashOnHand > 0 ? `${card.productName} + ${dep.productName}` : card.productName,
+          badgeHtml,
           termLabel: `${months} мес.`,
           months,
           benefitRub,
           benefitPct,
           finalCost: cashPrice - benefitRub,
           monthlyNeed: needMonthly,
-          desc: cashOnHand > 0
-            ? `Покупаешь частями по цене сразу, а ${formatRub(cashOnHand)} лежат на вкладе под ${dep.promoRate}% (первые ${dep.promoMonths} мес.) и приносят +${formatRub(benefitRub)}.`
-            : `Делит покупку на ${months} мес. по ${formatRub(cashPrice / months)}/мес без первого взноса.`,
+          desc,
           rows: sim.rows,
           buttons: cashOnHand > 0
             ? [
@@ -671,27 +714,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       } else {
         const dep = pickBestDeposit(card.graceMonths);
-        const sim = simulateCreditCardDeposit(cashPrice, cashOnHand, card, dep, capitalize);
-        const benefitRub = sim.totalInterest;
+        const sim = simulateCreditCardDeposit(effPrice, cashOnHand, card, dep, capitalize);
+        const benefitRub = sim.totalInterest - ozonPenaltyRub;
         const benefitPct = (benefitRub / cashPrice) * 100;
-        const missing = Math.max(0, cashPrice - cashOnHand);
+        const missing = Math.max(0, effPrice - cashOnHand);
         const needMonthly = missing > 0 ? missing / card.graceMonths : 0;
+
+        let desc = hasFullCash
+          ? `Оплачиваешь товар кредиткой по ${isOzonGreen ? 'зелёной цене Ozon' : 'цене сразу'}, а ${formatRub(cashOnHand)} работают на «${dep.productName}» под ${dep.promoRate}% и приносят +${formatRub(sim.totalInterest)}.`
+          : isPartialCash
+            ? `Кладёшь свои ${formatRub(cashOnHand)} на вклад (+${formatRub(sim.totalInterest)}), а недостающие ${formatRub(missing)} довносишь с зарплаты по ${formatRub(needMonthly)}/мес за ${card.graceMonths} мес.`
+            : `Растягивает оплату на ${card.graceMonths} мес. без %: нужно откладывать по ${formatRub(needMonthly)}/мес, чтобы закрыть долг в срок.`;
+        if (ozonPenaltyRub > 0) {
+          desc = `Этот банк не участвует в зелёной цене Ozon — магазин спишет на ~${formatRub(ozonPenaltyRub)} больше, что съедает доход вклада (+${formatRub(sim.totalInterest)}).`;
+        }
 
         strategies.push({
           id: `${card.id}_${dep.id}`,
           type: 'credit_combo',
           title: cashOnHand > 0 ? `${card.productName} + ${dep.productName}` : card.productName,
+          badgeHtml,
           termLabel: `${card.graceMonths} мес. без %`,
           months: card.graceMonths,
           benefitRub,
           benefitPct,
           finalCost: cashPrice - benefitRub,
           monthlyNeed: needMonthly,
-          desc: hasFullCash
-            ? `Оплачиваешь товар кредиткой по цене сразу, а ${formatRub(cashOnHand)} работают на «${dep.productName}» под ${dep.promoRate}% и приносят +${formatRub(benefitRub)}.`
-            : isPartialCash
-              ? `Кладёшь свои ${formatRub(cashOnHand)} на вклад (+${formatRub(benefitRub)}), а недостающие ${formatRub(missing)} довносишь с зарплаты по ${formatRub(needMonthly)}/мес за ${card.graceMonths} мес.`
-              : `Растягивает оплату на ${card.graceMonths} мес. без %: нужно откладывать по ${formatRub(needMonthly)}/мес, чтобы закрыть долг в срок.`,
+          desc,
           rows: sim.rows,
           buttons: cashOnHand > 0
             ? [
@@ -706,27 +755,42 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Дебетовые карты с кэшбэком (оплата сразу, если есть вся сумма)
     if (hasFullCash) {
       availDebits.forEach((card) => {
-        const rawCb = cashPrice * (card.cashbackPct / 100);
+        const isOzonGreen = isOzonStore && ozonPartners.has(card.bankId);
+        const ozonPenaltyRub = (isOzonStore && !isOzonGreen) ? Math.round(cashPrice * (ozonNonPartnerPct / 100)) : 0;
+        const effPrice = cashPrice + ozonPenaltyRub;
+        const rawCb = effPrice * (card.cashbackPct / 100);
         const actualCb = Math.min(rawCb, card.monthlyLimit);
-        const benefitPct = (actualCb / cashPrice) * 100;
+        const benefitRub = actualCb - ozonPenaltyRub;
+        const benefitPct = (benefitRub / cashPrice) * 100;
         const isHot = card.hotFromPrice > 0 && cashPrice >= card.hotFromPrice;
         const limitHit = rawCb > card.monthlyLimit;
+        const badgeHtml = isOzonStore
+          ? (isOzonGreen
+              ? '<span class="ozon-badge ozon-badge-green">✓ Зелёная цена Ozon</span>'
+              : `<span class="ozon-badge ozon-badge-warn">Без скидки Ozon (+${ozonNonPartnerPct}%)</span>`)
+          : '';
+
+        let desc = limitHit
+          ? `Мгновенный кэшбэк ${card.cashbackPct}%, но упирается в лимит ${formatRub(card.monthlyLimit)}/мес. Никаких долгов и платежей.`
+          : `Мгновенный кэшбэк ${card.cashbackPct}% (+${formatRub(actualCb)})${isOzonGreen ? ' поверх зелёной цены Ozon' : ''} без долгов и графиков платежей.`;
+        if (ozonPenaltyRub > 0) {
+          desc = `Без зелёной цены Ozon покупка обойдётся дороже на ~${formatRub(ozonPenaltyRub)} — кэшбэк ${formatRub(actualCb)} не перекрывает разницу.`;
+        }
 
         strategies.push({
           id: card.id,
           type: 'debit',
           title: card.productName,
+          badgeHtml,
           termLabel: 'Оплата сразу (0 мес.)',
           months: 1,
-          benefitRub: actualCb,
+          benefitRub,
           benefitPct,
-          finalCost: cashPrice - actualCb,
+          finalCost: cashPrice - benefitRub,
           monthlyNeed: 0,
           isHotPremium: isHot,
-          desc: limitHit
-            ? `Мгновенный кэшбэк ${card.cashbackPct}%, но упирается в лимит ${formatRub(card.monthlyLimit)}/мес. Никаких долгов и платежей.`
-            : `Мгновенный кэшбэк ${card.cashbackPct}% (+${formatRub(actualCb)}) без долгов и графиков платежей.`,
-          rows: [{ month: 1, balance: cashPrice, interest: actualCb, payment: cashPrice, debtLeft: 0 }],
+          desc,
+          rows: [{ month: 1, balance: effPrice, interest: actualCb, payment: effPrice, debtLeft: 0 }],
           buttons: [{ label: (isHot ? '★ ' : '') + card.bankName + ' — Оформить →', url: card.url, primary: true }]
         });
       });
@@ -829,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="rank-left">
               <span class="rank-place">${placeTxt}</span>
               <div>
-                <div class="rank-title">${s.title}</div>
+                <div class="rank-title">${s.title}${s.badgeHtml || ''}</div>
                 <div class="rank-meta">Срок: <strong>${s.termLabel}</strong> • Итоговая цена: <strong>${formatRub(s.finalCost)}</strong></div>
               </div>
             </div>
