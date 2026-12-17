@@ -72,7 +72,8 @@
       "graceMonths": 6,
       "minPaymentPct": 5,
       "note": "До 6 месяцев без процентов на покупки",
-      "url": "https://trk.ppdu.ru/click/0acrCX7j?erid=2SDnjcQ4WF2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/0acrCX7j?erid=2SDnjcQ4WF2&siteId=31998",
+      "firstPurchaseBonusRub": 1500
     },
     {
       "id": "otp_120",
@@ -82,7 +83,8 @@
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "4 месяца без % и бесплатное обслуживание",
-      "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     },
     {
       "id": "urban_card",
@@ -92,7 +94,8 @@
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "Участвует в зелёной цене Ozon + 4 месяца без %",
-      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     },
     {
       "id": "uralsib_120",
@@ -102,7 +105,8 @@
       "graceMonths": 4,
       "minPaymentPct": 3,
       "note": "Низкий обязательный платёж 3% в месяц",
-      "url": "https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998",
+      "firstPurchaseBonusRub": 0
     },
     {
       "id": "renaissance_115",
@@ -112,7 +116,8 @@
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "Быстрое онлайн-одобрение без визита",
-      "url": "https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998",
+      "firstPurchaseBonusRub": 0
     },
     {
       "id": "yandex_split",
@@ -123,7 +128,8 @@
       "isSplit": true,
       "downPaymentPct": 0,
       "note": "На Яндекс Маркете даёт 0% до 12 мес. и сохраняет скидку Яндекс Пэй",
-      "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     }
   ],
   "debitCards": [
@@ -136,7 +142,8 @@
       "monthlyLimit": 25000,
       "hotFromPrice": 100000,
       "note": "Высокий лимит кэшбэка — идеально для крупных покупок от 100 000 ₽",
-      "url": "https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998",
+      "firstPurchaseBonusRub": 1500
     },
     {
       "id": "alfa_debit",
@@ -147,7 +154,8 @@
       "monthlyLimit": 5000,
       "hotFromPrice": 0,
       "note": "Кэшбэк рублями сразу после покупки",
-      "url": "https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     }
   ],
   "renovationLoan": {
@@ -166,6 +174,6 @@
   "ymarketPartnerBanks": [
     "yandex"
   ],
-  "ymarketNonPartnerMarkupPct": 9.0,
+  "ymarketNonPartnerMarkupPct": 2.0,
   "wbWalletDiscountPct": 3.1
 }

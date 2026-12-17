@@ -1702,3 +1702,33 @@ body {
 .btn-offer-secondary {
   gap: 7px;
 }
+
+
+/* === v3.5: Исправление flex-разрывов плашек и отображения скидки/бонусов === */
+.markup-banner,
+.hc-diff,
+.rank-compare {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.markup-banner > div,
+.hc-diff > span,
+.rank-compare > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bonus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+}

@@ -124,7 +124,8 @@ const FALLBACK_RATES = {
       "graceMonths": 6,
       "minPaymentPct": 5,
       "note": "До 6 месяцев без процентов на покупки",
-      "url": "https://trk.ppdu.ru/click/0acrCX7j?erid=2SDnjcQ4WF2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/0acrCX7j?erid=2SDnjcQ4WF2&siteId=31998",
+      "firstPurchaseBonusRub": 1500
     },
     {
       "id": "otp_120",
@@ -134,7 +135,8 @@ const FALLBACK_RATES = {
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "4 месяца без % и бесплатное обслуживание",
-      "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/ev8GzSB8?erid=2SDnjee1d3Q&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     },
     {
       "id": "urban_card",
@@ -144,7 +146,8 @@ const FALLBACK_RATES = {
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "Участвует в зелёной цене Ozon + 4 месяца без %",
-      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/nlPNmva3?erid=2SDnjdLFXE2&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     },
     {
       "id": "uralsib_120",
@@ -154,7 +157,8 @@ const FALLBACK_RATES = {
       "graceMonths": 4,
       "minPaymentPct": 3,
       "note": "Низкий обязательный платёж 3% в месяц",
-      "url": "https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/R70DMyGX?erid=2SDnjbpvGx2&siteId=31998",
+      "firstPurchaseBonusRub": 0
     },
     {
       "id": "renaissance_115",
@@ -164,7 +168,8 @@ const FALLBACK_RATES = {
       "graceMonths": 4,
       "minPaymentPct": 5,
       "note": "Быстрое онлайн-одобрение без визита",
-      "url": "https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/ItPNZcbx?erid=2SDnjdFo9iJ&siteId=31998",
+      "firstPurchaseBonusRub": 0
     },
     {
       "id": "yandex_split",
@@ -175,7 +180,8 @@ const FALLBACK_RATES = {
       "isSplit": true,
       "downPaymentPct": 0,
       "note": "На Яндекс Маркете даёт 0% до 12 мес. и сохраняет скидку Яндекс Пэй",
-      "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/kW1XXaDs?erid=2SDnjev9P6c&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     }
   ],
   "debitCards": [
@@ -188,7 +194,8 @@ const FALLBACK_RATES = {
       "monthlyLimit": 25000,
       "hotFromPrice": 100000,
       "note": "Высокий лимит кэшбэка — идеально для крупных покупок от 100 000 ₽",
-      "url": "https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/sr9LlaNi?erid=2SDnjcSVLt2&siteId=31998",
+      "firstPurchaseBonusRub": 1500
     },
     {
       "id": "alfa_debit",
@@ -199,7 +206,8 @@ const FALLBACK_RATES = {
       "monthlyLimit": 5000,
       "hotFromPrice": 0,
       "note": "Кэшбэк рублями сразу после покупки",
-      "url": "https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998"
+      "url": "https://trk.ppdu.ru/click/FG8Br3KA?erid=2SDnjepJnux&siteId=31998",
+      "firstPurchaseBonusRub": 1000
     }
   ],
   "renovationLoan": {
@@ -218,7 +226,7 @@ const FALLBACK_RATES = {
   "ymarketPartnerBanks": [
     "yandex"
   ],
-  "ymarketNonPartnerMarkupPct": 9.0,
+  "ymarketNonPartnerMarkupPct": 2.0,
   "wbWalletDiscountPct": 3.1
 };
 
@@ -244,9 +252,9 @@ const STORE_PROFILES = {
     cashHint: 'Впиши зелёную цену (действует с Ozon Картой, Совкомбанком, ОТП и Кредит Европа).',
     splitHint: 'Нажми «Поделить» и умножь платёж на 6 мес. (обычно +15–21%) или нажми «Не знаю».',
     steps: [
-      '<strong>1. Проверь зелёную цену:</strong> на Ozon она работает не только с Ozon Картой, но и с кредитками <strong>Совкомбанка, ОТП и Кредит Европа Банка</strong>.',
-      '<strong>2. Не верь кнопке «Поделить»:</strong> умножь платёж в месяц на 6 — там почти всегда зашита доплата <strong>+15–21%</strong>. А по кредитке Ozon вместо «до 140 дней» на деле часто дают <strong>до 78 дней</strong>.',
-      '<strong>3. При оформлении карты банка</strong> сними галочку платных СМС (+149 ₽/мес) в приложении сразу после получения.'
+      '<strong>Проверь зелёную цену:</strong> на Ozon она работает не только с Ozon Картой, но и с кредитками <strong>Совкомбанка, ОТП и Кредит Европа Банка</strong>.',
+      '<strong>Не верь кнопке «Поделить»:</strong> умножь платёж в месяц на 6 — там почти всегда зашита доплата <strong>+15–21%</strong>. А по кредитке Ozon вместо «до 140 дней» на деле часто дают <strong>до 78 дней</strong>.',
+      '<strong>При оформлении карты банка</strong> сними галочку платных СМС (+149 ₽/мес) в приложении сразу после получения.'
     ]
   },
   wb: {
@@ -256,21 +264,21 @@ const STORE_PROFILES = {
     cashHint: 'Цена с WB Кошельком — самая низкая цена в карточке товара.',
     splitHint: 'Цена без WB Кошелька или в рассрочку (обычно на ~3–5% выше).',
     steps: [
-      '<strong>1. Сравни цену с WB Кошельком и без него:</strong> обычно разница всего <strong>~3%</strong>. Кредитка на 180 дней без % + вклад приносят ~9% и перекрывают эту разницу с запасом.',
-      '<strong>2. Не торопись с рассрочкой WB:</strong> проверь итоговую сумму в корзине перед нажатием «Оплатить».',
-      '<strong>3. Настрой напоминание в календарь (.ics)</strong> кнопкой справа — так ты точно не забудешь закрыть льготный период.'
+      '<strong>Сравни цену с WB Кошельком и без него:</strong> обычно разница всего <strong>~3%</strong>. Кредитка на 180 дней без % + вклад приносят ~9% и перекрывают эту разницу с запасом.',
+      '<strong>Не торопись с рассрочкой WB:</strong> проверь итоговую сумму в корзине перед нажатием «Оплатить».',
+      '<strong>Настрой напоминание в календарь (.ics)</strong> кнопкой справа — так ты точно не забудешь закрыть льготный период.'
     ]
   },
   ymarket: {
     name: 'Яндекс Маркет',
     shortName: 'Я.Маркет',
     defaultMarkupPct: 0,
-    cashHint: 'Цена с картой Яндекс Пэй (обычно на 8–10% ниже цены другими картами).',
+    cashHint: 'Цена с картой Яндекс Пэй (обычно на 1–5% ниже цены без карты).',
     splitHint: 'На 2–12 мес. Супер Сплит часто даёт 0% (оставь пустым), а на 24 мес. переплата до +70%!',
     steps: [
-      '<strong>1. Обязательно проверь скидку Яндекс Пэй:</strong> оплата чужой картой без Яндекс Пэй обычно сразу накидывает <strong>+8–10%</strong> к цене.',
-      '<strong>2. Бери Супер Сплит на 2–12 мес. (0%), но избегай 24 мес.:</strong> на 24 месяца Яндекс добавляет огромную комиссию до +70%.',
-      '<strong>3. Сними лишние галочки в корзине:</strong> «Замена на новый» (+240–1500 ₽) и доп. услуги часто предлагают рядом с кнопкой оплаты.'
+      '<strong>Обязательно проверь скидку Яндекс Пэй:</strong> оплата чужой картой без Яндекс Пэй обычно сразу накидывает <strong>+8–10%</strong> к цене.',
+      '<strong>Бери Супер Сплит на 2–12 мес. (0%), но избегай 24 мес.:</strong> на 24 месяца Яндекс добавляет огромную комиссию до +70%.',
+      '<strong>Сними лишние галочки в корзине:</strong> «Замена на новый» (+240–1500 ₽) и доп. услуги часто предлагают рядом с кнопкой оплаты.'
     ]
   },
   dns: {
@@ -280,9 +288,9 @@ const STORE_PROFILES = {
     cashHint: 'Обычная цена на ценнике или со скидкой за онлайн-оплату.',
     splitHint: 'Итоговая сумма при выборе рассрочки 0-0-12 (часто туда зашивают доп. услуги).',
     steps: [
-      '<strong>1. Проверь чек при рассрочке 0-0-12:</strong> часто в договор добавляют «Защиту покупки» или доп. гарантию на 2 500–5 000 ₽.',
-      '<strong>2. Оплата кредиткой без % считается обычной покупкой:</strong> магазин не навяжет банковскую страховку, а твои деньги полежат на вкладе.',
-      '<strong>3. На покупках от 100 000 ₽</strong> обрати внимание на карту <strong>ОТП Premium</strong> — у обычных карт кэшбэк режется лимитом 5 000 ₽.'
+      '<strong>Проверь чек при рассрочке 0-0-12:</strong> часто в договор добавляют «Защиту покупки» или доп. гарантию на 2 500–5 000 ₽.',
+      '<strong>Оплата кредиткой без % считается обычной покупкой:</strong> магазин не навяжет банковскую страховку, а твои деньги полежат на вкладе.',
+      '<strong>На покупках от 100 000 ₽</strong> обрати внимание на карту <strong>ОТП Premium</strong> — у обычных карт кэшбэк режется лимитом 5 000 ₽.'
     ]
   },
   mvideo: {
@@ -292,9 +300,9 @@ const STORE_PROFILES = {
     cashHint: 'Цена при оплате сразу (с учётом скидки за онлайн-оплату).',
     splitHint: 'Итоговая сумма договора рассрочки в корзине или на кассе.',
     steps: [
-      '<strong>1. Проверь, не пропадает ли скидка в рассрочке:</strong> в М.Видео/Эльдорадо рассрочка часто отменяет промокоды и бонусы.',
-      '<strong>2. Убери из корзины страховку и доп. гарантию</strong> — по закону они не обязательны.',
-      '<strong>3. Сравни рассрочку магазина с кредиткой на 180 дней без %:</strong> по кредитке ты забираешь все скидки магазина сразу.'
+      '<strong>Проверь, не пропадает ли скидка в рассрочке:</strong> в М.Видео/Эльдорадо рассрочка часто отменяет промокоды и бонусы.',
+      '<strong>Убери из корзины страховку и доп. гарантию</strong> — по закону они не обязательны.',
+      '<strong>Сравни рассрочку магазина с кредиткой на 180 дней без %:</strong> по кредитке ты забираешь все скидки магазина сразу.'
     ]
   },
   citilink: {
@@ -304,9 +312,9 @@ const STORE_PROFILES = {
     cashHint: 'Базовая цена при оплате сразу на сайте.',
     splitHint: 'Сумма при оформлении рассрочки (если отличается от цены сразу).',
     steps: [
-      '<strong>1. Сравни итоговую сумму в корзине</strong> при выборе рассрочки и при оплате картой сразу.',
-      '<strong>2. Проверь галочки страхования и СМС</strong> перед подписанием договора.',
-      '<strong>3. Положи свободные деньги на вклад</strong> на время льготного периода кредитки (4–6 мес.).'
+      '<strong>Сравни итоговую сумму в корзине</strong> при выборе рассрочки и при оплате картой сразу.',
+      '<strong>Проверь галочки страхования и СМС</strong> перед подписанием договора.',
+      '<strong>Положи свободные деньги на вклад</strong> на время льготного периода кредитки (4–6 мес.).'
     ]
   },
   default: {
@@ -316,9 +324,9 @@ const STORE_PROFILES = {
     cashHint: 'Сколько просит магазин, если оплатить всю сумму сегодня.',
     splitHint: 'Итоговая сумма частями, если она выше. Не знаешь — нажми «Не знаю».',
     steps: [
-      '<strong>1. Умножь ежемесячный платёж на число месяцев:</strong> часто «рассрочка 0%» на деле дороже цены сразу на 5–20%.',
-      '<strong>2. Проверь галочки в корзине перед оплатой:</strong> страховка, подписка за сплит и платные СМС легко съедают всю выгоду.',
-      '<strong>3. Вставь ссылку на товар сверху</strong> — подскажем конкретные фишки именно для Ozon, WB, Яндекс Маркета или DNS.'
+      '<strong>Умножь ежемесячный платёж на число месяцев:</strong> часто «рассрочка 0%» на деле дороже цены сразу на 5–20%.',
+      '<strong>Проверь галочки в корзине перед оплатой:</strong> страховка, подписка за сплит и платные СМС легко съедают всю выгоду.',
+      '<strong>Вставь ссылку на товар сверху</strong> — подскажем конкретные фишки именно для Ozon, WB, Яндекс Маркета или DNS.'
     ]
   }
 };
@@ -777,7 +785,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (parsed.storeKey === 'ymarket' && totalStoreExtraRub === 0) {
       markupBanner.classList.remove('hidden');
       markupBanner.classList.add('is-clean');
-      markupBanner.innerHTML = '<strong>Яндекс Маркет:</strong> Супер Сплит на 2–12 мес. даёт <strong>0% переплаты</strong> и сохраняет скидку Яндекс Пэй (−9–10%). Но <strong>избегай 24 мес.</strong> — там комиссия до +70%!';
+      markupBanner.innerHTML = `${UI_SVGS.check}<div><strong>Яндекс Маркет:</strong> Супер Сплит на 2–12 мес. даёт <strong>0% переплаты</strong> и сохраняет цену Пэй. Но <strong>избегай 24 мес.</strong> — там комиссия до +70%!</div>`;
     } else if (totalStoreExtraRub > 0) {
       markupBanner.classList.remove('hidden', 'is-clean');
       if (parsed.storeKey === 'ozon') {
@@ -786,13 +794,13 @@ document.addEventListener('DOMContentLoaded', () => {
           : `${UI_SVGS.warn}<div><strong>Скрытая переплата в рассрочке Ozon:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к зелёной цене). Кредитки банков-партнёров ниже сохраняют зелёную цену и дают до 120–180 дней без %.</div>`;
       } else {
         markupBanner.innerHTML = isEstimatedMarkup
-          ? `<strong>Ориентир для ${parsed.profile.name}:</strong> в рассрочке/без кошелька цена обычно выше на <strong>+${totalStoreExtraPct.toFixed(1)}% (+${formatRub(totalStoreExtraRub)})</strong>. Можешь вписать точную сумму выше.`
-          : `<strong>Обнаружена переплата рассрочки:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к цене сразу)${totalTrapsRub > 0 ? `, включая ${formatRub(totalTrapsRub)} допов` : ''}.`;
+          ? `${UI_SVGS.scale}<div><strong>Ориентир для ${parsed.profile.name}:</strong> в рассрочке/без кошелька цена обычно выше на <strong>+${totalStoreExtraPct.toFixed(1)}% (+${formatRub(totalStoreExtraRub)})</strong>. Можешь вписать точную сумму выше.</div>`
+          : `${UI_SVGS.warn}<div><strong>Обнаружена переплата рассрочки:</strong> +${formatRub(totalStoreExtraRub)} (+${totalStoreExtraPct.toFixed(1)}% к цене сразу)${totalTrapsRub > 0 ? `, включая ${formatRub(totalTrapsRub)} допов` : ''}.</div>`;
       }
     } else {
       markupBanner.classList.remove('hidden');
       markupBanner.classList.add('is-clean');
-      markupBanner.innerHTML = '<strong>Цена в рассрочку равна цене сразу (0% переплаты)</strong> — сравним, сколько принесут вклад и кэшбэк.';
+      markupBanner.innerHTML = `${UI_SVGS.check}<div><strong>Цена в рассрочку равна цене сразу (0% переплаты)</strong> — сравним, сколько принесут вклад и кэшбэк.</div>`;
     }
 
     // Подбор доступных банков (с учётом фильтра «Какие банки у тебя уже есть»)
@@ -815,11 +823,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return best;
     };
 
-    // Сначала посчитаем рассрочку самого магазина как базу для сравнения
+    // Реальная итоговая стоимость покупки через магазин (цена сплита/рассрочки + отмеченные допы)
     const storeDep = pickBestDeposit(months);
     const storeSim = simulateSplitDeposit(storeTotalOutlay, cashOnHand, downPct, months, storeDep, capitalize);
-    const storeNetRub = storeSim.totalInterest - totalStoreExtraRub;
-    const storeFinalCost = cashPrice - storeNetRub; // = storeTotalOutlay - storeSim.totalInterest
+    const storeNetRub = -totalStoreExtraRub;
+    const storeFinalCost = storeTotalOutlay;
 
     const strategies = [];
     const hasFullCash = cashOnHand >= cashPrice;
@@ -832,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ozonPartners = new Set(ratesDB.ozonPartnerBanks || ['ozon', 'sovcom', 'otp', 'crediteurope']);
     const ozonNonPartnerPct = ratesDB.ozonNonPartnerMarkupPct || 7.5;
     const ymarketPartners = new Set(ratesDB.ymarketPartnerBanks || ['yandex']);
-    const ymarketNonPartnerPct = ratesDB.ymarketNonPartnerMarkupPct || 9.0;
+    const ymarketNonPartnerPct = ratesDB.ymarketNonPartnerMarkupPct ?? 2.0;
     const wbWalletPct = ratesDB.wbWalletDiscountPct || 3.1;
 
     function getStoreAdjustment(bankId, isSplitCard) {
@@ -892,19 +900,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (card.isSplit) {
         const dep = pickBestDeposit(cardMonths);
         const sim = simulateSplitDeposit(effPrice, cashOnHand, card.downPaymentPct || 0, cardMonths, dep, capitalize);
-        const benefitRub = sim.totalInterest - adj.penaltyRub;
+        const bonusRub = card.firstPurchaseBonusRub || 0;
+        const benefitRub = sim.totalInterest + bonusRub - adj.penaltyRub;
         const benefitPct = (benefitRub / cashPrice) * 100;
         const finalCost = cashPrice - benefitRub;
         const savingsVsStore = storeFinalCost - finalCost;
         const missing = Math.max(0, effPrice - cashOnHand);
         const needMonthly = missing > 0 ? missing / cardMonths : 0;
+        const bonusBadge = bonusRub > 0 ? `<span class="bonus-pill">+${formatRub(bonusRub)} бонус</span>` : '';
 
         strategies.push({
           id: `${card.id}_${dep.id}`,
           type: 'split_combo',
           brandIds: cashOnHand > 0 ? [card.bankId, dep.bankId] : [card.bankId],
           title: cashOnHand > 0 ? `${card.productName} + ${dep.productName}` : card.productName,
-          badgeHtml: adj.badgeHtml,
+          badgeHtml: adj.badgeHtml + bonusBadge,
           termLabel: `${cardMonths} мес. без %`,
           termDiffNote: buildTermDiffNote(cardMonths),
           months: cardMonths,
@@ -927,22 +937,24 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const dep = pickBestDeposit(cardMonths);
         const sim = simulateCreditCardDeposit(effPrice, cashOnHand, card, dep, capitalize);
-        const benefitRub = sim.totalInterest - adj.penaltyRub;
+        const bonusRub = card.firstPurchaseBonusRub || 0;
+        const benefitRub = sim.totalInterest + bonusRub - adj.penaltyRub;
         const benefitPct = (benefitRub / cashPrice) * 100;
         const finalCost = cashPrice - benefitRub;
         const savingsVsStore = storeFinalCost - finalCost;
         const missing = Math.max(0, effPrice - cashOnHand);
         const needMonthly = missing > 0 ? missing / cardMonths : 0;
+        const bonusBadge = bonusRub > 0 ? `<span class="bonus-pill">+${formatRub(bonusRub)} бонус</span>` : '';
 
         let desc = '';
         if (hasFullCash) {
           desc = adj.penaltyRub > 0
-            ? `Вклад «${dep.productName}» (${dep.promoRate}%) принесёт +${formatRub(sim.totalInterest)}, но потеря скидки магазина (−${formatRub(adj.penaltyRub)}) снижает чистый плюс.`
-            : `Покупаешь кредиткой по лучшей цене, а ${formatRub(cashOnHand)} лежат на «${dep.productName}» (${dep.promoRate}%) и приносят +${formatRub(sim.totalInterest)}.`;
+            ? `Вклад «${dep.productName}» (${dep.promoRate}%) принесёт +${formatRub(sim.totalInterest)}${bonusRub > 0 ? ` + бонус ${formatRub(bonusRub)}` : ''}, но разница цены магазина (−${formatRub(adj.penaltyRub)}) влияет на итог.`
+            : `Покупаешь кредиткой по лучшей цене, ${formatRub(cashOnHand)} лежат на «${dep.productName}» (${dep.promoRate}%, +${formatRub(sim.totalInterest)})${bonusRub > 0 ? ` + приветственный бонус ${formatRub(bonusRub)}` : ''}.`;
         } else if (isPartialCash) {
-          desc = `Кладёшь свои ${formatRub(cashOnHand)} на вклад (+${formatRub(sim.totalInterest)}), а остаток ${formatRub(missing)} гасишь с зарплаты по ${formatRub(needMonthly)}/мес за ${cardMonths} мес.`;
+          desc = `Кладёшь свои ${formatRub(cashOnHand)} на вклад (+${formatRub(sim.totalInterest)})${bonusRub > 0 ? ` + бонус ${formatRub(bonusRub)}` : ''}, а остаток ${formatRub(missing)} гасишь по ${formatRub(needMonthly)}/мес за ${cardMonths} мес.`;
         } else {
-          desc = `Откладывай по ${formatRub(needMonthly)}/мес, чтобы закрыть всю сумму за ${cardMonths} мес. без процентов.`;
+          desc = `Откладывай по ${formatRub(needMonthly)}/мес, чтобы закрыть всю сумму за ${cardMonths} мес. без процентов${bonusRub > 0 ? ` + бонус ${formatRub(bonusRub)} за первую покупку` : ''}.`;
         }
 
         strategies.push({
@@ -950,7 +962,7 @@ document.addEventListener('DOMContentLoaded', () => {
           type: 'credit_combo',
           brandIds: cashOnHand > 0 ? [card.bankId, dep.bankId] : [card.bankId],
           title: cashOnHand > 0 ? `${card.productName} + ${dep.productName}` : card.productName,
-          badgeHtml: adj.badgeHtml,
+          badgeHtml: adj.badgeHtml + bonusBadge,
           termLabel: `${cardMonths} мес. без %`,
           termDiffNote: buildTermDiffNote(cardMonths),
           months: cardMonths,
@@ -978,19 +990,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const effPrice = cashPrice + adj.penaltyRub;
         const rawCb = effPrice * (card.cashbackPct / 100);
         const actualCb = Math.min(rawCb, card.monthlyLimit);
-        const benefitRub = actualCb - adj.penaltyRub;
+        const bonusRub = card.firstPurchaseBonusRub || 0;
+        const benefitRub = actualCb + bonusRub - adj.penaltyRub;
         const benefitPct = (benefitRub / cashPrice) * 100;
         const finalCost = cashPrice - benefitRub;
         const savingsVsStore = storeFinalCost - finalCost;
         const isHot = card.hotFromPrice > 0 && cashPrice >= card.hotFromPrice;
         const limitHit = rawCb > card.monthlyLimit;
+        const bonusBadge = bonusRub > 0 ? `<span class="bonus-pill">+${formatRub(bonusRub)} бонус</span>` : '';
 
         strategies.push({
           id: card.id,
           type: 'debit',
           brandIds: [card.id === 'otp_premium' ? 'otp_premium' : card.bankId],
           title: card.productName,
-          badgeHtml: adj.badgeHtml,
+          badgeHtml: adj.badgeHtml + bonusBadge,
           termLabel: 'Оплата сразу (0 мес.)',
           termDiffNote: 'без долгов и графиков платежей',
           months: 1,
@@ -1090,9 +1104,10 @@ document.addEventListener('DOMContentLoaded', () => {
       hcStoreVal.textContent = formatRub(storeFinalCost);
       hcBestLabel.textContent = `Твоя реальная цена по лучшему варианту:`;
       hcBestVal.textContent = formatRub(best.finalCost);
+      const yearlyEst = Math.round(Math.max(0, best.benefitRub) * 4);
       hcDiffText.innerHTML = totalSavedVsStore > 0
-        ? `${UI_SVGS.spark}<span>Полная разница в твоём кармане: <strong>+${formatRub(totalSavedVsStore)}</strong> по сравнению с рассрочкой ${parsed.profile.shortName}!</span>`
-        : `${UI_SVGS.check}<span>Итоговая выгода: <strong>+${formatRub(Math.max(0, best.benefitRub))}</strong> к цене товара.</span>`;
+        ? `${UI_SVGS.spark}<span>Полная разница: <strong>+${formatRub(totalSavedVsStore)}</strong> против ${parsed.profile.shortName}${yearlyEst > 0 ? ` • при 4 таких покупках в год ≈ <strong>+${formatRub(yearlyEst)}</strong>` : ''}.</span>`
+        : `${UI_SVGS.check}<span>Итоговая выгода: <strong>+${formatRub(Math.max(0, best.benefitRub))}</strong> к цене товара${yearlyEst > 0 ? ` • за 4 покупки в год ≈ <strong>+${formatRub(yearlyEst)}</strong>` : ''}.</span>`;
     }
 
     // Обновление ссылки Telegram-шеринга
